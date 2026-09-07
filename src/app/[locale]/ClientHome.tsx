@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import TextType from "@/components/text/TextType";
-import Particles from "@/components/particles/Particles";
 import Projects from "@/components/projects/Projects";
 import About from "@/components/about/About";
 import Skills from "@/components/skills/Skills";
@@ -22,22 +21,6 @@ export default function ClientHome({ dict, locale }: ClientHomeProps) {
       <Header dict={dict} locale={locale} />
 
       <div className="relative min-h-screen overflow-hidden">
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-          <div className="absolute inset-0">
-            <Particles
-              particleColors={["#ffffff", "#ffffff"]}
-              particleCount={150}
-              particleSpread={6}
-              speed={0.1}
-              particleBaseSize={50}
-              moveParticlesOnHover={true}
-              alphaParticles={false}
-              disableRotation={false}
-              className={undefined}
-            />
-          </div>
-        </div>
-
         <div className="relative z-10 flex min-h-screen flex-col">
           <div className="flex-1 w-full max-w-5xl mx-auto">
             <main className="w-full px-4 md:px-0">

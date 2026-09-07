@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import "./globals.css";
 import { Poppins, Manrope, Syne } from "next/font/google";
 import Background from "@/components/layout/Background";
+import ParticlesBackground from "@/components/particles/ParticlesBackground";
 import { siteName, siteUrl } from "@/lib/seo";
 
 const poppins = Poppins({
@@ -88,6 +89,8 @@ export default async function RootLayout({
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
           <Background />
         </div>
+
+        <ParticlesBackground />
 
         <div id="content" className="relative z-10 w-full max-w-8xl mx-auto ">
           {children}

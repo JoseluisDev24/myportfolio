@@ -106,14 +106,10 @@
         "price": "USD 549",
         "description": "Tu tienda online completa. Productos a la vista con precio, ID y varias imágenes, más filtros por categoría. Vos subís y actualizás el stock desde un panel propio, sin depender de nadie.",
         "features": [
-          "Secciones esenciales",
-          "Sección de catálogo",
-          "Filtro por categoría",
+          "Catálogo con filtro por categoría",
           "Carrito con pedido por WhatsApp",
-          "Formulario de contacto con email y botón de WhatsApp",
           "Panel para gestionar productos",
-          "Animaciones fluidas",
-          "Diseño personalizado",
+          "Formulario de contacto con email y botón de WhatsApp",
           "SEO completo (indexación optimizada de catálogo)",
           "Vista previa al compartir (WhatsApp, redes)"
         ]

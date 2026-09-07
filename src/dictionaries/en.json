@@ -106,14 +106,10 @@
         "price": "USD 549",
         "description": "Your complete online store. Products on display with prices, IDs and multiple images, plus category filters. You upload and update your inventory from your own panel — no developer needed.",
         "features": [
-          "Essential sections",
-          "Catalog section",
-          "Category filter",
+          "Catalog with category filter",
           "Cart with WhatsApp checkout",
-          "Contact form with email and WhatsApp button",
           "Panel to manage products",
-          "Smooth animations",
-          "Custom design",
+          "Contact form with email and WhatsApp button",
           "Full SEO (optimized catalog indexing)",
           "Share preview (WhatsApp, social media)"
         ]
