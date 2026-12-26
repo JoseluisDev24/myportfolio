@@ -5,7 +5,7 @@ import Link from "next/link";
 import ToggleLanguage from "@/components/language/buttonLanguage/ToggleLanguage";
 import ToggleSound from "@/components/sound/ToggleSound";
 
-// Con este scroll, en píxeles, el menú deja de ser transparente.
+// Con este scroll, en píxeles, el vidrio del menú se completa.
 const GLASS_SCROLL = 24;
 
 interface HeaderClientProps {

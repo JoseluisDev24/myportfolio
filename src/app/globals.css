@@ -64,11 +64,11 @@ body {
     background: rgb(16 21 27 / 0.66);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    opacity: 0;
+    opacity: 0.5;
     transition: opacity 300ms ease-out;
   }
 
-  /* Arriba de todo se ve el cielo entero; el vidrio aparece al bajar. */
+  /* Arriba de todo es un velo sobre el cielo; al bajar se completa. */
   .nav-glass[data-visible="true"] {
     opacity: 1;
   }
