@@ -44,6 +44,13 @@
     "stack": "React, TypeScript y Supabase.",
     "imageAlt": "Inicio de RuralData en el celular, con datos de ejemplo: animales registrados, en carencia, aptos y no aptos para embarque."
   },
+  "store": {
+    "title": "Tienda online",
+    "summary": "Una tienda de ropa que toma los pedidos por WhatsApp. El dueño cambia productos, precios y textos desde un panel. Under Wave es una marca de ejemplo.",
+    "stack": "Next.js, TypeScript y MongoDB.",
+    "open": "Abrir la tienda",
+    "imageAlt": "Portada de la tienda de ejemplo Under Wave: ropa colgada en perchas y el título Descubrí el Estilo."
+  },
   "about": {
     "title": "Sobre Mí",
     "description": "Desarrollador Fullstack de Uruguay con más de 3 años formándome en desarrollo web. Disfruto construir productos reales desde cero, aprender en el proceso y colaborar con equipos que busquen crecer juntos.",
@@ -79,10 +86,6 @@
       "portfolio": {
         "title": "Portfolio",
         "description": "Portfolio Next.js con glassmorphismo, scroll suave y animaciones sutiles."
-      },
-      "ecommerce": {
-        "title": "E-commerce",
-        "description": "Tienda Next.js full-stack con catálogo de productos y carrito; incluye panel de administración."
       },
       "weather": {
         "title": "App del Clima",

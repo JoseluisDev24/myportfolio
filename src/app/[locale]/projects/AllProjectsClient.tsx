@@ -50,12 +50,11 @@ export default function AllProjectsClient({ dict, locale }: AllProjectsClientPro
       repoUrl: "https://github.com/JoseluisDev24/myportfolio.git",
     },
     {
-      title: dict.projects.items.ecommerce.title,
-      description: dict.projects.items.ecommerce.description,
-      imageSrc: "/projects/ecommerce.jpg",
-      tags: ["Next.js", "JWT", "MongoDB"],
-      liveUrl: "https://e-commerce-next-js-red-omega.vercel.app/",
-      repoUrl: "https://github.com/JoseluisDev24/e-commerceNextJS.git",
+      title: dict.store.title,
+      description: dict.store.summary,
+      imageSrc: "/projects/tienda-portada.webp",
+      tags: ["Next.js", "TypeScript", "MongoDB"],
+      liveUrl: "https://store-premium-tan.vercel.app",
     },
     {
       title: dict.projects.items.weather.title,

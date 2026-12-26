@@ -56,6 +56,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   let progress = 0;
   let travel = 0;
   let pitchTravel = 0;
+  let lineTravel = 0;
   let gateTravel = 0;
   // La escena aparece de a poco; el texto ya está desde el principio.
   let entrance = 0;
@@ -117,11 +118,13 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const targetTravel = hasLandscape ? getSectionTravel(sections[0]) : 0;
     // Sin movimiento no hay viaje: se corta de la portada al poste.
     travel = isStill ? Math.round(targetTravel) : damp(travel, targetTravel, 5, deltaSeconds);
-    const [, polePart, gatePart, pitchPart] = sections;
+    const [, polePart, gatePart, pitchPart, linePart] = sections;
     const targetGate = gatePart ? getTravelBetween(polePart, gatePart) : 0;
     gateTravel = isStill ? Math.round(targetGate) : damp(gateTravel, targetGate, 5, deltaSeconds);
     const targetPitch = pitchPart ? getTravelBetween(gatePart, pitchPart) : 0;
     pitchTravel = isStill ? Math.round(targetPitch) : damp(pitchTravel, targetPitch, 5, deltaSeconds);
+    const targetLine = linePart ? getTravelBetween(pitchPart, linePart) : 0;
+    lineTravel = isStill ? Math.round(targetLine) : damp(lineTravel, targetLine, 5, deltaSeconds);
     entrance = isStill ? 1 : clamp01(entrance + deltaSeconds / 1.4);
     const exit = hasLandscape ? getFieldExit() : 1;
     const veil = Math.max(1 - entrance, exit);
@@ -129,6 +132,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
       seconds,
       travel,
       pitchTravel,
+      lineTravel,
       gateTravel,
       veil,
       pointerX: pointer.smoothX,
@@ -196,6 +200,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     travel = getSectionTravel(sections[0]);
     if (sections[2]) gateTravel = getTravelBetween(sections[1], sections[2]);
     if (sections[3]) pitchTravel = getTravelBetween(sections[2], sections[3]);
+    if (sections[4]) lineTravel = getTravelBetween(sections[3], sections[4]);
   }
   resizeObserver.observe(canvas);
   window.addEventListener("pointermove", onPointerMove);

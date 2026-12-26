@@ -36,6 +36,13 @@ declare global {
       stack: string;
       imageAlt: string;
     };
+    store: {
+      title: string;
+      summary: string;
+      stack: string;
+      open: string;
+      imageAlt: string;
+    };
     turnafy: {
       title: string;
       summary: string;
@@ -78,10 +85,6 @@ declare global {
           description: string;
         };
         portfolio: {
-          title: string;
-          description: string;
-        };
-        ecommerce: {
           title: string;
           description: string;
         };

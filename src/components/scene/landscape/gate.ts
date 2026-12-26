@@ -172,7 +172,7 @@ export function createGate() {
   tag.scale.setScalar(0.95);
   leaf.add(tag);
 
-  const fade = createFader(object);
+  const { fade, textures } = createFader(object);
   // La luz va aparte y nunca se oculta: si cambia la cantidad de luces,
   // Three.js rehace todos los materiales y la página se traba.
   const light = new THREE.PointLight("#ffdcb0", 0, 60, 1.6);
@@ -189,5 +189,5 @@ export function createGate() {
     tag.rotation.y = Math.sin(seconds * 0.8 + 1) * 0.16;
   }
 
-  return { object, light, textures: [glow, print], update };
+  return { object, light, textures, update };
 }

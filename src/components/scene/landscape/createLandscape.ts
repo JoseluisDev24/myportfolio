@@ -5,10 +5,11 @@ import { createFireflies } from "./fireflies";
 import { createGate } from "./gate";
 import { createGrass } from "./grass";
 import { createGround } from "./ground";
-import { GATE_X, GATE_Z, getHeight, GOAL_Z, LETTERS_Z, PITCH_HEIGHT, PITCH_X, PITCH_Z, POLE_Z, RIDGE_HEIGHT } from "./height";
+import { GATE_X, GATE_Z, getHeight, GOAL_Z, LETTERS_Z, PITCH_HEIGHT, PITCH_X, PITCH_Z, POLE_Z, RIDGE_HEIGHT, LINE_X, LINE_Z } from "./height";
 import { createNameLetters } from "./nameLetters";
 import { BALL_Z, createPitch } from "./pitch";
 import { createSky } from "./sky";
+import { createClothesline } from "./clothesline";
 
 const EYE_HEIGHT = 9;
 const TRAVEL_DISTANCE = 236;
@@ -16,6 +17,8 @@ const TRAVEL_DISTANCE = 236;
 const PITCH_STOP_Z = PITCH_Z + 80;
 /** Dónde frena frente a la tranquera. */
 const GATE_STOP_Z = GATE_Z + 70;
+/** Dónde frena frente a la ropa tendida. */
+const LINE_STOP_Z = LINE_Z + 72;
 /** En pantallas angostas se encuadra entre la caravana y el farol. */
 const GATE_FOCUS_X = GATE_X + 4.5;
 /** Cuánto se abre la cámara para no chocar el poste. */
@@ -38,6 +41,8 @@ interface LandscapeFrame {
   gateTravel: number;
   /** 0 frente a la tranquera, 1 frente a la canchita. */
   pitchTravel: number;
+  /** 0 frente a la canchita, 1 frente a la ropa tendida. */
+  lineTravel: number;
   /** 0 se ve el campo, 1 queda solo el fondo liso. */
   veil: number;
   pointerX: number;
@@ -60,6 +65,8 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   let ballX = 0;
   let gateCameraX = 0;
   let gateLookUp = 0;
+  let lineCameraX = 0;
+  let lineLookUp = 0;
 
   const lamp = new THREE.Vector2(0, POLE_Z);
   const lettersSpan = new THREE.Vector2();
@@ -76,6 +83,7 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
 
   const pitch = createPitch(ballSpot);
   const gate = createGate();
+  const clothesline = createClothesline();
 
   const field = new THREE.Group();
   field.add(
@@ -86,7 +94,9 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     pole.object,
     pitch.object,
     gate.object,
-    gate.light
+    gate.light,
+    clothesline.object,
+    clothesline.light
   );
 
   // Una lámina del color del fondo que tapa el campo para entrar y salir.
@@ -149,11 +159,18 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     gateCameraX = isStacked
       ? GATE_FOCUS_X
       : GATE_X - 0.1 * margin * halfWidthAt(GATE_STOP_Z - GATE_Z);
-    // Se mira más arriba o más abajo según el desnivel, para que la tranquera
+    // Se mira más arriba o más abajo según el desnivel, para que el objeto
     // se apoye siempre a la misma altura de la pantalla.
-    const eye = getHeight(gateCameraX, GATE_STOP_Z) + EYE_HEIGHT;
-    const drop = Math.atan((eye - getHeight(GATE_X, GATE_Z)) / (GATE_STOP_Z - GATE_Z));
-    gateLookUp = drop - (isStacked ? 0.062 : 0.15);
+    const getLookUp = (cameraX: number, stopZ: number, x: number, z: number) =>
+      Math.atan((getHeight(cameraX, stopZ) + EYE_HEIGHT - getHeight(x, z)) / (stopZ - z)) -
+      (isStacked ? 0.062 : 0.15);
+    gateLookUp = getLookUp(gateCameraX, GATE_STOP_Z, GATE_X, GATE_Z);
+
+    // La ropa ocupa la mitad derecha; con el texto abajo, va al centro.
+    lineCameraX = isStacked
+      ? LINE_X
+      : LINE_X - 0.54 * margin * halfWidthAt(LINE_STOP_Z - LINE_Z);
+    lineLookUp = getLookUp(lineCameraX, LINE_STOP_Z, LINE_X, LINE_Z);
     const halfHeight = HALF_VIEW * -LETTERS_Z;
     const halfWidth = halfHeight * aspect;
     const lettersWidth = Math.min(
@@ -177,7 +194,7 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     );
   }
 
-  function update({ seconds, travel, gateTravel, pitchTravel, veil, pointerX, pointerY }: LandscapeFrame) {
+  function update({ seconds, travel, gateTravel, pitchTravel, lineTravel, veil, pointerX, pointerY }: LandscapeFrame) {
     landscape.visible = veil < 0.999;
     if (!landscape.visible) return;
 
@@ -185,7 +202,9 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     const toGate = smoothstep(gateTravel, 0, 1);
     const toPitch = smoothstep(pitchTravel, 0, 1);
     const poleStopZ = -travel * TRAVEL_DISTANCE;
-    const z = lerp(lerp(poleStopZ, GATE_STOP_Z, toGate), PITCH_STOP_Z, toPitch);
+    const toLine = smoothstep(lineTravel, 0, 1);
+    const pitchZ = lerp(lerp(poleStopZ, GATE_STOP_Z, toGate), PITCH_STOP_Z, toPitch);
+    const z = lerp(pitchZ, LINE_STOP_Z, toLine);
 
     // La cámara se abre hacia la derecha y pasa por al lado de las letras.
     const settle = smoothstep(travel, 0.1, 1);
@@ -195,17 +214,21 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     const gateX = lerp(poleX, gateCameraX, smoothstep(gateTravel, 0.4, 1)) - detour;
     // Cruza la tranquera por el medio y recién después dobla hacia la cancha.
     const throughGate = lerp(gateX, GATE_X, smoothstep(pitchTravel, 0, 0.22));
-    const x = lerp(throughGate, pitchCameraX, smoothstep(pitchTravel, 0.36, 1));
+    const pitchX = lerp(throughGate, pitchCameraX, smoothstep(pitchTravel, 0.36, 1));
+    // Se corre primero al costado, para no atravesar el arco.
+    const x = lerp(pitchX, lineCameraX, smoothstep(lineTravel, 0, 0.5));
 
     const walkY = lerp(
       RIDGE_HEIGHT + startEyeHeight,
       getHeight(x, z) + EYE_HEIGHT,
       smoothstep(travel, 0, 0.75)
     );
-    const y = lerp(walkY, PITCH_HEIGHT + EYE_HEIGHT, smoothstep(pitchTravel, 0.6, 1));
+    const pitchY = lerp(walkY, PITCH_HEIGHT + EYE_HEIGHT, smoothstep(pitchTravel, 0.6, 1));
+    const y = lerp(pitchY, getHeight(x, z) + EYE_HEIGHT, smoothstep(lineTravel, 0, 0.3));
     field.position.set(-x, -y, -z);
     const poleLook = lerp(lookUp, isCompact ? 0.02 : -0.105, settle);
-    const look = lerp(lerp(poleLook, gateLookUp, toGate), pitchLookUp, toPitch);
+    const pitchLook = lerp(lerp(poleLook, gateLookUp, toGate), pitchLookUp, toPitch);
+    const look = lerp(pitchLook, lineLookUp, toLine);
     landscape.rotation.set(look + pointerY * 0.012, pointerX * 0.03, 0);
     veilMaterial.opacity = veil;
 
@@ -218,8 +241,9 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     fireflyUniforms.cameraZ.value = z;
     pole.tick?.(seconds);
     gate.update(seconds, gateTravel, pitchTravel);
-    pitch.update(pitchTravel, 0, ballX);
+    pitch.update(pitchTravel, lineTravel, ballX);
+    clothesline.update(seconds, lineTravel);
   }
 
-  return { object: landscape, textures: [...pitch.textures, ...gate.textures], resize, update };
+  return { object: landscape, textures: [...pitch.textures, ...gate.textures, ...clothesline.textures], resize, update };
 }

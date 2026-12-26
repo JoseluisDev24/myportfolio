@@ -6,9 +6,9 @@ const GOAL_CENTER = `vec2(${PITCH_X.toFixed(1)}, ${GOAL_Z.toFixed(1)})`;
 
 /** El suelo: una malla plana que la tarjeta gráfica ondula. */
 export function createGround(lamp: THREE.Vector2, letters: THREE.Vector2, ball: THREE.Vector2) {
-  const geometry = new THREE.PlaneGeometry(1400, 1500, 170, 272);
+  const geometry = new THREE.PlaneGeometry(1400, 1800, 170, 326);
   geometry.rotateX(-Math.PI / 2);
-  geometry.translate(0, 0, -700);
+  geometry.translate(0, 0, -850);
 
   const material = new THREE.ShaderMaterial({
     uniforms: { lamp: { value: lamp }, letters: { value: letters }, ball: { value: ball } },

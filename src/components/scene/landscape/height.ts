@@ -20,6 +20,9 @@ export const GOAL_Z = PITCH_Z - PITCH_HALF_DEPTH + 2;
 // La tranquera, entre el poste y la canchita.
 export const GATE_X = 26;
 export const GATE_Z = -600;
+// La ropa tendida, detrás de la canchita.
+export const LINE_X = 40;
+export const LINE_Z = -1190;
 /** Franja donde las lomas bajan hasta la cancha. */
 const PITCH_SLOPE = 45;
 
@@ -67,7 +70,7 @@ export const heightGLSL = /* glsl */ `
   }
 `;
 
-/** Luz sobre el campo: el poste, los focos de las letras, las torres de la cancha y el farol. */
+/** Luz sobre el campo: el poste, los focos de las letras, las torres de la cancha, el farol y la ropa tendida. */
 export const lampGLSL = /* glsl */ `
   uniform vec2 lamp;
   // x: centro de las letras, y: mitad de su ancho.
@@ -81,8 +84,10 @@ export const lampGLSL = /* glsl */ `
     float spots = exp(-side * side - front * front);
     vec2 toPitch = max(abs(p - vec2(${PITCH_X.toFixed(1)}, ${PITCH_Z.toFixed(1)})) - vec2(${PITCH_HALF_WIDTH.toFixed(1)}, ${PITCH_HALF_DEPTH.toFixed(1)}), 0.0);
     float towers = exp(-dot(toPitch, toPitch) / 500.0);
+    vec2 toLine = (p - vec2(${LINE_X.toFixed(1)}, ${(LINE_Z + 8).toFixed(1)})) / vec2(1.25, 1.0);
     vec2 toLantern = p - vec2(${(GATE_X + 6).toFixed(1)}, ${(GATE_Z + 6).toFixed(1)});
     return vec3(0.62, 0.45, 0.26) * (pole + spots * 0.55) + vec3(0.2, 0.22, 0.17) * towers
-      + vec3(0.62, 0.45, 0.26) * 0.8 * exp(-dot(toLantern, toLantern) / 420.0);
+      + vec3(0.62, 0.45, 0.26) * 0.8 * exp(-dot(toLantern, toLantern) / 420.0)
+      + vec3(0.62, 0.45, 0.26) * 0.75 * exp(-dot(toLine, toLine) / 380.0);
   }
 `;

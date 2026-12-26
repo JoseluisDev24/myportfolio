@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z } from "./height";
+import { GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z, LINE_X, LINE_Z } from "./height";
 
 /**
  * Miles de pastos que son copias de una sola hoja. Los que quedan atrás de la
@@ -61,6 +61,8 @@ export function createGrass(
         // Frente a la tranquera está pisado, así se lee la caravana.
         vec2 toGate = (root - vec2(${GATE_X.toFixed(1)}, ${(GATE_Z + 8).toFixed(1)})) / vec2(1.3, 1.0);
         size *= mix(0.28, 1.0, smoothstep(9.0, 24.0, length(toGate)));
+        vec2 toLine = (root - vec2(${LINE_X.toFixed(1)}, ${(LINE_Z + 4).toFixed(1)})) / vec2(1.4, 1.0);
+        size *= mix(0.2, 1.0, smoothstep(9.0, 24.0, length(toLine)));
         float gust = sin(time * 0.7 + root.x * 0.035 + root.y * 0.05);
         float flutter = sin(time * 2.1 + blade.w * 40.0) * 0.18;
         float bend = (0.35 + gust * 0.35 + flutter + (blade.w - 0.5) * 0.7) * tip * tip;

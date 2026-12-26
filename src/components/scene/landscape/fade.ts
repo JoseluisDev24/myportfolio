@@ -3,22 +3,27 @@ import * as THREE from "three";
 /** Permite que todos los materiales de un grupo aparezcan y se vayan de a poco. */
 export function createFader(object: THREE.Object3D) {
   const materials = new Map<THREE.Material, number>();
+  const textures = new Set<THREE.Texture>();
   object.traverse((node) => {
     if (
       node instanceof THREE.Mesh ||
       node instanceof THREE.LineSegments ||
       node instanceof THREE.Sprite
     ) {
-      const material = node.material as THREE.Material;
-      materials.set(material, material.opacity);
-      material.transparent = true;
+      const used: THREE.Material[] = Array.isArray(node.material) ? node.material : [node.material];
+      for (const material of used) {
+        materials.set(material, material.opacity);
+        material.transparent = true;
+        if ("map" in material && material.map instanceof THREE.Texture) textures.add(material.map);
+      }
     }
   });
-  return (amount: number) => {
+  const fade = (amount: number) => {
     materials.forEach((opacity, material) => {
       material.opacity = opacity * amount;
     });
   };
+  return { fade, textures: [...textures] };
 }
 
 /** Halo suave para los focos y el farol. */

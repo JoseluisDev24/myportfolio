@@ -44,6 +44,13 @@
     "stack": "React, TypeScript and Supabase.",
     "imageAlt": "RuralData home screen on a phone, in Spanish, with sample data: animals registered, in withdrawal period, cleared and not cleared for shipment."
   },
+  "store": {
+    "title": "Online store",
+    "summary": "A clothing store that takes orders over WhatsApp. The owner edits products, prices and copy from a panel. Under Wave is a sample brand.",
+    "stack": "Next.js, TypeScript and MongoDB.",
+    "open": "Open the store",
+    "imageAlt": "Home page of the sample store Under Wave, in Spanish: clothes on hangers behind the headline."
+  },
   "about": {
     "title": "About Me",
     "description": "Fullstack Developer from Uruguay with over 3 years of continuous web development learning. I enjoy building real products from scratch, learning in the process, and collaborating with teams that aim to grow together.",
@@ -79,10 +86,6 @@
       "portfolio": {
         "title": "Portfolio",
         "description": "Next.js portfolio with glassmorphism, smooth scroll, and subtle animations."
-      },
-      "ecommerce": {
-        "title": "E-commerce",
-        "description": "Full-stack Next.js store with product catalog and cart; includes admin dashboard."
       },
       "weather": {
         "title": "Weather App",

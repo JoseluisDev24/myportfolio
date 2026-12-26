@@ -94,7 +94,7 @@ export function createPitch(ballSpot: THREE.Vector2) {
   }
 
   // Arco y torres aparecen de a poco: desde el poste estorbarían la lectura.
-  const fade = createFader(object);
+  const { fade, textures } = createFader(object);
 
   const ball = createBall();
   ball.scale.setScalar(BALL_SCALE);
@@ -117,5 +117,5 @@ export function createPitch(ballSpot: THREE.Vector2) {
     ballSpot.set(x, BALL_Z);
   }
 
-  return { object, textures: [glow, ball.material.map].filter((map) => map !== null), update };
+  return { object, textures: ball.material.map ? [...textures, ball.material.map] : textures, update };
 }

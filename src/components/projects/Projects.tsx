@@ -27,14 +27,6 @@ export default function Projects({ dict, locale }: ProjectsProps) {
       repoUrl: "https://github.com/JoseluisDev24/myportfolio.git",
     },
     {
-      title: dict.projects.items.ecommerce.title,
-      description: dict.projects.items.ecommerce.description,
-      imageSrc: "/projects/ecommerce.jpg",
-      tags: ["Next.js", "JWT", "MongoDB"],
-      liveUrl: "https://e-commerce-next-js-red-omega.vercel.app/",
-      repoUrl: "https://github.com/JoseluisDev24/e-commerceNextJS.git",
-    },
-    {
       title: dict.projects.items.weather.title,
       description: dict.projects.items.weather.description,
       imageSrc: "/projects/clima.jpg",
