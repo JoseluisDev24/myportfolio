@@ -26,6 +26,12 @@ const toDirection = (azimuth: number, elevation: number) =>
 // La Vía Láctea cruza el cielo en diagonal.
 const BAND_NORMAL = new THREE.Vector3(0.42, 0.86, 0.3).normalize();
 
+// `spread`: grados de cielo que se llenan, de izquierda a derecha.
+const WIDE_SKY = { count: 2600, spread: 100, scale: 1, glow: 1 };
+// El celular ve una franja angosta: más estrellas en menos cielo, y más chicas
+// para que se sientan lejos.
+const NARROW_SKY = { count: 4800, spread: 70, scale: 0.85, glow: 1.3 };
+
 interface Star {
   direction: THREE.Vector3;
   size: number;
@@ -77,15 +83,15 @@ function createStars(stars: Star[], uniforms: Record<string, THREE.IUniform>) {
   return points;
 }
 
-function createBackgroundStars(count: number): Star[] {
+function createBackgroundStars({ count, spread, scale, glow }: typeof WIDE_SKY): Star[] {
   const stars: Star[] = [];
   while (stars.length < count) {
-    const direction = toDirection((Math.random() - 0.5) * 100, Math.random() * 40 - 2);
+    const direction = toDirection((Math.random() - 0.5) * spread, Math.random() * 40 - 2);
     const toBand = Math.abs(direction.dot(BAND_NORMAL));
     // Cerca de la Vía Láctea entran casi todas; lejos, una de cada tres.
     if (Math.random() > 0.3 + 0.7 * Math.exp(-((toBand / 0.13) ** 2))) continue;
     const magnitude = Math.random() ** 5;
-    stars.push({ direction, size: 1.8 + magnitude * 2.6, light: 0.32 + Math.random() * 0.35 + magnitude * 0.33 });
+    stars.push({ direction, size: (1.8 + magnitude * 2.6) * scale, light: Math.min(1, (0.32 + Math.random() * 0.35 + magnitude * 0.33) * glow) });
   }
   return stars;
 }
@@ -101,7 +107,7 @@ const createCrossStars = (): Star[] =>
     light: 1 - magnitude * 0.09,
   }));
 
-export function createSky(starCount: number) {
+export function createSky(isMobile: boolean) {
   const uniforms = { time: { value: 0 }, viewportHeight: { value: 1 } };
 
   const dome = new THREE.Mesh(
@@ -152,7 +158,7 @@ export function createSky(starCount: number) {
   );
   dome.renderOrder = -2;
 
-  const stars = createStars(createBackgroundStars(starCount), uniforms);
+  const stars = createStars(createBackgroundStars(isMobile ? NARROW_SKY : WIDE_SKY), uniforms);
   const cross = createStars(createCrossStars(), uniforms);
   stars.renderOrder = cross.renderOrder = -1;
 

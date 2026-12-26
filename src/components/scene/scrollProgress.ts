@@ -1,10 +1,14 @@
 import { clamp01 } from "./interpolation";
 
-/** Avance dentro de una sección más alta que la pantalla, de 0 a 1. */
+/** Cuánto se recorrió de una sección: llega a 1 cuando la siguiente toca el borde de arriba. */
 export function getSectionTravel(section: HTMLElement): number {
   const { top, height } = section.getBoundingClientRect();
-  return clamp01(-top / Math.max(1, height - window.innerHeight));
+  return clamp01(-top / Math.max(1, height));
 }
+
+/** Pantallas recorridas dentro de una sección. Negativo si todavía no llegó. */
+export const getSectionDepth = (section: HTMLElement): number =>
+  -section.getBoundingClientRect().top / window.innerHeight;
 
 /**
  * Convierte el scroll en un número: 0 es la primera sección, 1 la segunda, etc.

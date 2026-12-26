@@ -7,7 +7,7 @@ export default function Hero({ dict }: HeroProps) {
 
   return (
     // El alto extra es el camino por el campo hasta el poste.
-    <section data-scene-section className="-mt-16 min-h-[250svh]">
+    <section data-scene-section className="-mt-16 min-h-[200svh]">
       <div className="site-grid grid min-h-svh content-end gap-8 pt-24 pb-8 md:grid-cols-2 md:items-end md:pb-14">
         <h1 className="hero-name text-[clamp(4rem,10vw,9rem)] leading-[0.88] font-extrabold tracking-[-0.03em] uppercase">
           {name.split(" ").map((word) => (

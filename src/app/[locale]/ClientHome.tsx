@@ -1,4 +1,5 @@
 import Projects from "@/components/projects/Projects";
+import Turnafy from "@/components/projects/Turnafy";
 import About from "@/components/about/About";
 import Skills from "@/components/skills/Skills";
 import Header from "@/components/layout/header/Header";
@@ -17,10 +18,11 @@ export default function ClientHome({ dict, locale }: ClientHomeProps) {
 
       <main>
         <Hero dict={dict} />
+        <Turnafy dict={dict} />
 
         {/* Secciones anteriores: se reemplazan una por una en los próximos pasos. */}
         <div className="mx-auto w-full max-w-5xl overflow-x-clip px-4 md:px-0">
-          <section id="projects" className="scroll-mt-20">
+          <section>
             <Projects dict={dict} locale={locale} />
           </section>
           <section id="about" className="scroll-mt-20">

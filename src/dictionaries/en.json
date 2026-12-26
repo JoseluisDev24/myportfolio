@@ -18,6 +18,15 @@
     "resume": "Download resume",
     "contact": "Get in touch"
   },
+  "turnafy": {
+    "title": "Turnafy",
+    "summary": "Bookings for barbershops. Clients book from their phone, no call needed, and barbers run their schedule, services and daily cash from their own panel.",
+    "role": "Built from the database to the interface. Each barbershop has its own page and its data kept separate.",
+    "stack": "Next.js, TypeScript, Express and MongoDB.",
+    "open": "Open Turnafy",
+    "demo": "See sample barbershop",
+    "imageAlt": "Turnafy booking screen on a phone, in Spanish: a chosen service and the calendar with January 13 selected."
+  },
   "about": {
     "title": "About Me",
     "description": "Fullstack Developer from Uruguay with over 3 years of continuous web development learning. I enjoy building real products from scratch, learning in the process, and collaborating with teams that aim to grow together.",

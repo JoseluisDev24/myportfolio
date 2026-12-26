@@ -5,6 +5,9 @@ import Link from "next/link";
 import ToggleLanguage from "@/components/language/buttonLanguage/ToggleLanguage";
 import ToggleSound from "@/components/sound/ToggleSound";
 
+// Con este scroll, en píxeles, el menú deja de ser transparente.
+const GLASS_SCROLL = 24;
+
 interface HeaderClientProps {
   dict: Dictionary;
   locale: "es" | "en";
@@ -12,6 +15,7 @@ interface HeaderClientProps {
 
 export default function HeaderClient({ dict, locale }: HeaderClientProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -24,6 +28,13 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isOpen]);
+
+  useEffect(() => {
+    const update = () => setIsScrolled(window.scrollY > GLASS_SCROLL);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const menuItems = [
     { name: dict.header.projects, href: `/${locale}#projects` },
@@ -48,7 +59,12 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
 
   return (
     <header className="sticky top-0 z-20 w-full">
-      <div aria-hidden className="nav-glass absolute inset-0" />
+      <div
+        aria-hidden
+        data-visible={isScrolled || isOpen}
+        data-solid={isOpen}
+        className="nav-glass absolute inset-0"
+      />
 
       <nav
         aria-label={dict.header.menu}
@@ -87,7 +103,7 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
         <ul
           id="mobile-menu"
           hidden={!isOpen}
-          className="site-grid absolute inset-x-0 top-full bg-ground pt-2 pb-6 text-2xl lg:hidden"
+          className="site-grid absolute inset-x-0 top-full bg-night pt-2 pb-6 text-2xl lg:hidden"
         >
           {links}
           <li className="mt-4 text-lg">

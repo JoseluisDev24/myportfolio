@@ -18,6 +18,15 @@
     "resume": "Descargar currículum",
     "contact": "Escribirme"
   },
+  "turnafy": {
+    "title": "Turnafy",
+    "summary": "Turnos para barberías. El cliente reserva desde el celular, sin llamar, y el barbero maneja la agenda, los servicios y la caja del día desde su panel.",
+    "role": "Construido desde la base de datos hasta la interfaz. Cada barbería tiene su propia página y sus datos separados del resto.",
+    "stack": "Next.js, TypeScript, Express y MongoDB.",
+    "open": "Abrir Turnafy",
+    "demo": "Ver barbería de ejemplo",
+    "imageAlt": "Pantalla de reserva de Turnafy en el celular: un servicio elegido y el calendario con el 13 de enero seleccionado."
+  },
   "about": {
     "title": "Sobre Mí",
     "description": "Desarrollador Fullstack de Uruguay con más de 3 años formándome en desarrollo web. Disfruto construir productos reales desde cero, aprender en el proceso y colaborar con equipos que busquen crecer juntos.",

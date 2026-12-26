@@ -43,7 +43,7 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   const lettersSpan = new THREE.Vector2();
   const { object: letters, height: lettersRatio, top: lettersTop } = createNameLetters(["JOSÉ", "LUIS", "ROSANO"]);
 
-  const { sky, cross, uniforms: skyUniforms } = createSky(isMobile ? 900 : 2600);
+  const { sky, cross, uniforms: skyUniforms } = createSky(isMobile);
   const { grass, uniforms: grassUniforms } = createGrass(isMobile ? 20000 : 70000, lamp, lettersSpan);
   const { fireflies, uniforms: fireflyUniforms } = createFireflies(isMobile ? 14 : 34);
 
@@ -81,7 +81,8 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     isCompact = width < COMPACT_WIDTH;
     startEyeHeight = isCompact ? 6 : 10;
     poleStart = isCompact ? 1.3 : 0.56;
-    poleEnd = isCompact ? 0.3 : 0.4;
+    // En pantallas menos anchas el poste se corre a la derecha y deja lugar a la captura.
+    poleEnd = isCompact ? 0.3 : THREE.MathUtils.clamp(0.4 + (1.9 - aspect) * 0.3, 0.4, 0.72);
 
     let maxHeightShare: number;
     if (isCompact) {

@@ -3,9 +3,11 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clamp01, damp } from "./interpolation";
 import { createLandscape } from "./landscape/createLandscape";
 import { createParticles } from "./particles";
-import { getScrollProgress, getSectionTravel } from "./scrollProgress";
+import { getScrollProgress, getSectionDepth, getSectionTravel } from "./scrollProgress";
 
 const MOBILE_WIDTH = 760;
+// El corte `lg` de Tailwind: desde acá el texto va al lado del poste.
+const SIDE_BY_SIDE_WIDTH = 1024;
 // Con este ángulo y esta distancia, el alto de la pantalla mide 100 unidades.
 const CAMERA_ANGLE = 30;
 const CAMERA_DISTANCE = 187;
@@ -72,7 +74,27 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     landscape.resize(width, height, canvas.height, copyTop);
   }
 
+  /** El campo acompaña hasta el final de la segunda sección, frente al poste. */
+  function getFieldExit() {
+    const [, project] = sections;
+    if (!project) return clamp01(progress / 0.7);
+    // Con el texto abajo, al subir pasa por delante del poste: se apaga antes.
+    if (canvas.clientWidth < SIDE_BY_SIDE_WIDTH) return clamp01(getSectionDepth(project) / 0.4);
+    return clamp01((progress - 1) / 0.7);
+  }
+
+  /** La página puede cambiar con la escena andando: se compara en cada cuadro. */
+  function syncSections() {
+    const found = document.querySelectorAll<HTMLElement>("[data-scene-section]");
+    const isSame =
+      found.length === sections.length && sections.every((section, i) => section === found[i]);
+    if (isSame) return;
+    sections = [...found];
+    resize();
+  }
+
   function draw(seconds: number, deltaSeconds: number) {
+    syncSections();
     const isStill = reducedMotion.matches;
     const target = sections.length ? getScrollProgress(sections) : 0;
     progress = isStill ? Math.round(target) : damp(progress, target, 5, deltaSeconds);
@@ -80,10 +102,12 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     pointer.smoothY = damp(pointer.smoothY, pointer.y, 4, deltaSeconds);
 
     const hasLandscape = sections.length > 0;
-    const targetTravel = hasLandscape && !isStill ? getSectionTravel(sections[0]) : 0;
-    travel = damp(travel, targetTravel, 5, deltaSeconds);
+    const targetTravel = hasLandscape ? getSectionTravel(sections[0]) : 0;
+    // Sin movimiento no hay viaje: se corta de la portada al poste.
+    travel = isStill ? Math.round(targetTravel) : damp(travel, targetTravel, 5, deltaSeconds);
     entrance = isStill ? 1 : clamp01(entrance + deltaSeconds / 1.4);
-    const veil = hasLandscape ? Math.max(1 - entrance, clamp01(progress / 0.7)) : 1;
+    const exit = hasLandscape ? getFieldExit() : 1;
+    const veil = Math.max(1 - entrance, exit);
     landscape.update({
       seconds,
       travel,
@@ -98,7 +122,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     if (hasLandscape && !page.dataset.scene) page.dataset.scene = "ready";
 
     // Fuera del campo vuelve el túnel de partículas.
-    uniforms.opacity.value = hasLandscape ? clamp01(progress / 0.7) : 1;
+    uniforms.opacity.value = exit;
     // Las partículas cercanas se corren más que las lejanas y dan profundidad.
     points.position.set(-pointer.smoothX * 5, pointer.smoothY * 4, 0);
     uniforms.travel.value = progress * 285 + (isStill ? 0 : seconds * 3.5);
@@ -124,7 +148,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   }
 
   function refreshSections() {
-    sections = [...document.querySelectorAll<HTMLElement>("[data-scene-section]")];
+    syncSections();
     resize();
     drawIfStill();
   }

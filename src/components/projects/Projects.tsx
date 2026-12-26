@@ -12,13 +12,6 @@ interface ProjectsProps {
 export default function Projects({ dict, locale }: ProjectsProps) {
   const projects = [
     {
-      title: dict.projects.items.barberia.title,
-      description: dict.projects.items.barberia.description,
-      imageSrc: "/projects/barberia.png",
-      tags: ["Next.js", "Framer Motion", "Tailwind", "Next Auth"],
-      liveUrl: "https://www.turnafy.com",
-    },
-    {
       title: dict.projects.items.reserva5.title,
       description: dict.projects.items.reserva5.description,
       imageSrc: "/projects/reserva5.png",

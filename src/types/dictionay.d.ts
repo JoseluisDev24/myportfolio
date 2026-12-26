@@ -19,6 +19,15 @@ declare global {
       resume: string;
       contact: string;
     };
+    turnafy: {
+      title: string;
+      summary: string;
+      role: string;
+      stack: string;
+      open: string;
+      demo: string;
+      imageAlt: string;
+    };
     about: {
       title: string;
       description: string;
