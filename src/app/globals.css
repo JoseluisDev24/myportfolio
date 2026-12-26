@@ -2,7 +2,6 @@
 
 @theme inline {
   --color-ground: #0d0f12;
-  --color-night: #10151b;
   --color-ink: #e9e7e1;
   --color-soft: #9da1a6;
   --color-brand: #58a6ff;
@@ -69,13 +68,94 @@ body {
   }
 
   /* Arriba de todo es un velo sobre el cielo; al bajar se completa. */
-  .nav-glass[data-visible="true"] {
+  .nav-glass[data-scrolled="true"] {
     opacity: 1;
   }
 
-  /* Con el menú de celular abierto, la barra y el panel son una sola pieza. */
-  .nav-glass[data-solid="true"] {
-    background: var(--color-night);
+  /* Abierto, el menú de celular es una sola superficie: la barra no se marca. */
+  .nav-glass[data-open="true"] {
+    opacity: 0;
+  }
+
+  /* Baja como una cortina de noche. Sin desenfoque: sobre el 3D es caro en celulares. */
+  .mobile-menu {
+    /* Arriba se ve el cielo; abajo se cierra para que nada pase detrás del texto. */
+    background: linear-gradient(rgb(16 21 27 / 0.6), rgb(16 21 27) 38%);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s 420ms;
+  }
+
+  .mobile-menu[data-open="true"] {
+    clip-path: inset(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* El texto de la página se retira y detrás del menú queda solo la escena. */
+  header ~ * {
+    transition: opacity 250ms ease-out;
+  }
+
+  header ~ [inert] {
+    opacity: 0;
+  }
+
+  .mobile-menu-link {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    font-size: clamp(2rem, min(12vw, 9svh), 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+    transition: color 150ms ease-out;
+  }
+
+  /* Celular acostado: menos alto, así entra sin tener que bajar. */
+  @media (max-height: 500px) {
+    .mobile-menu {
+      background: rgb(16 21 27);
+    }
+
+    .mobile-menu-link {
+      min-height: 2.75rem;
+    }
+  }
+
+  .mobile-menu-link[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+
+  .mobile-menu-link:hover,
+  .mobile-menu-link:active {
+    color: var(--color-brand);
+  }
+
+  .menu-icon path {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .menu-icon[data-open="true"] path:first-child {
+    transform: rotate(45deg) translateY(3.5px);
+  }
+
+  .menu-icon[data-open="true"] path:last-child {
+    transform: rotate(-45deg) translateY(-3.5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .menu-icon path,
+    header ~ * {
+      transition: none;
+    }
   }
 
   .nav-link {
