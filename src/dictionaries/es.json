@@ -3,19 +3,20 @@
     "about": "Sobre mí",
     "projects": "Proyectos",
     "templates": "Servicios",
-    "resume": "Currículum"
+    "resume": "Currículum",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "soundOn": "Activar sonido",
+    "soundOff": "Silenciar"
   },
   "hero": {
-    "welcome": "Bienvenido a Mi Portafolio",
-    "title": "Hola, soy José Rosano, un apasionado",
-    "subtitle": "Desarrollador Fullstack.",
-    "viewProjects": "Ver Proyectos",
-    "viewServices": "Ver Servicios",
-    "contactMe": "Contáctame",
-    "typewriterTexts": [
-      "Me encanta programar y crear soluciones innovadoras",
-      "Explora mis proyectos y conoce más sobre mí"
-    ]
+    "name": "Jose Luis Rosano",
+    "role": "Desarrollador fullstack",
+    "intro": "Aplicaciones web de punta a punta: interfaz, servidor y base de datos.",
+    "projects": "Ver proyectos",
+    "resume": "Descargar currículum",
+    "contact": "Escribirme"
   },
   "about": {
     "title": "Sobre Mí",

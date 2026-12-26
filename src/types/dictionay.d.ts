@@ -5,15 +5,19 @@ declare global {
       projects: string;
       templates: string;
       resume: string;
+      contact: string;
+      menu: string;
+      close: string;
+      soundOn: string;
+      soundOff: string;
     };
     hero: {
-      welcome: string;
-      title: string;
-      subtitle: string;
-      viewProjects: string;
-      viewServices: string;
-      contactMe: string;
-      typewriterTexts: string[];
+      name: string;
+      role: string;
+      intro: string;
+      projects: string;
+      resume: string;
+      contact: string;
     };
     about: {
       title: string;

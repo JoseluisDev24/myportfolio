@@ -3,19 +3,20 @@
     "about": "About",
     "projects": "Projects",
     "templates": "Services",
-    "resume": "Resume"
+    "resume": "Resume",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "soundOn": "Turn sound on",
+    "soundOff": "Mute"
   },
   "hero": {
-    "welcome": "Welcome to My Portfolio",
-    "title": "Hi, I'm Jose Rosano, a passionate",
-    "subtitle": "Fullstack Developer.",
-    "viewProjects": "View Projects",
-    "viewServices": "View Services",
-    "contactMe": "Contact Me",
-    "typewriterTexts": [
-      "I love coding and creating innovative solutions",
-      "Explore my projects and learn more about me"
-    ]
+    "name": "Jose Luis Rosano",
+    "role": "Fullstack developer",
+    "intro": "Web applications end to end: interface, server and database.",
+    "projects": "See projects",
+    "resume": "Download resume",
+    "contact": "Get in touch"
   },
   "about": {
     "title": "About Me",

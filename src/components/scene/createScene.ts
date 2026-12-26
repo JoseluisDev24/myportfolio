@@ -1,0 +1,187 @@
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { clamp01, damp } from "./interpolation";
+import { createLandscape } from "./landscape/createLandscape";
+import { createParticles } from "./particles";
+import { getScrollProgress, getSectionTravel } from "./scrollProgress";
+
+const MOBILE_WIDTH = 760;
+// Con este ángulo y esta distancia, el alto de la pantalla mide 100 unidades.
+const CAMERA_ANGLE = 30;
+const CAMERA_DISTANCE = 187;
+
+export interface SceneHandle {
+  /** Vuelve a buscar las secciones de la página, por ejemplo al navegar. */
+  refreshSections: () => void;
+  dispose: () => void;
+}
+
+export function createScene(canvas: HTMLCanvasElement): SceneHandle {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isMobile = window.innerWidth <= MOBILE_WIDTH;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(CAMERA_ANGLE, 1, 1, 900);
+  camera.position.z = CAMERA_DISTANCE;
+
+  // Un cuarto virtual que se refleja en los materiales.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room, 0.04);
+  room.dispose();
+  pmrem.dispose();
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 0.25;
+
+  const sun = new THREE.DirectionalLight("#dfe8f2", 0.7);
+  sun.position.set(-60, 90, 110);
+  scene.add(sun);
+
+  const { points, uniforms } = createParticles(isMobile ? 700 : 1600);
+  scene.add(points);
+
+  const landscape = createLandscape(isMobile, CAMERA_DISTANCE);
+  scene.add(landscape.object);
+
+  let sections: HTMLElement[] = [];
+  let progress = 0;
+  let travel = 0;
+  // La escena aparece de a poco; el texto ya está desde el principio.
+  let entrance = 0;
+  let isDisposed = false;
+  let lastTime = 0;
+  const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+
+  function resize() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, width <= MOBILE_WIDTH ? 1.5 : 2));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    uniforms.viewportHeight.value = canvas.height;
+
+    const copy = document.querySelector("[data-hero-copy]");
+    const copyTop = copy ? copy.getBoundingClientRect().top + window.scrollY : height * 0.7;
+    landscape.resize(width, height, canvas.height, copyTop);
+  }
+
+  function draw(seconds: number, deltaSeconds: number) {
+    const isStill = reducedMotion.matches;
+    const target = sections.length ? getScrollProgress(sections) : 0;
+    progress = isStill ? Math.round(target) : damp(progress, target, 5, deltaSeconds);
+    pointer.smoothX = damp(pointer.smoothX, pointer.x, 4, deltaSeconds);
+    pointer.smoothY = damp(pointer.smoothY, pointer.y, 4, deltaSeconds);
+
+    const hasLandscape = sections.length > 0;
+    const targetTravel = hasLandscape && !isStill ? getSectionTravel(sections[0]) : 0;
+    travel = damp(travel, targetTravel, 5, deltaSeconds);
+    entrance = isStill ? 1 : clamp01(entrance + deltaSeconds / 1.4);
+    const veil = hasLandscape ? Math.max(1 - entrance, clamp01(progress / 0.7)) : 1;
+    landscape.update({
+      seconds,
+      travel,
+      veil,
+      pointerX: pointer.smoothX,
+      pointerY: pointer.smoothY,
+    });
+
+    // El texto se apaga antes de que las letras pasen por detrás.
+    const page = document.documentElement;
+    page.style.setProperty("--hero-fade", isStill ? "1" : clamp01(1 - travel * 6).toFixed(3));
+    if (hasLandscape && !page.dataset.scene) page.dataset.scene = "ready";
+
+    // Fuera del campo vuelve el túnel de partículas.
+    uniforms.opacity.value = hasLandscape ? clamp01(progress / 0.7) : 1;
+    // Las partículas cercanas se corren más que las lejanas y dan profundidad.
+    points.position.set(-pointer.smoothX * 5, pointer.smoothY * 4, 0);
+    uniforms.travel.value = progress * 285 + (isStill ? 0 : seconds * 3.5);
+    renderer.render(scene, camera);
+  }
+
+  function frame(time: number) {
+    // Tras una pausa larga no se salta: cada cuadro avanza como mucho 50 ms.
+    const deltaSeconds = clamp01((time - lastTime) / 50) * 0.05;
+    lastTime = time;
+    draw(time / 1000, deltaSeconds);
+  }
+
+  /** Sin movimiento, o con la pestaña oculta, no hay bucle de dibujo. */
+  function updateLoop() {
+    const shouldRun = !document.hidden && !reducedMotion.matches;
+    renderer.setAnimationLoop(shouldRun ? frame : null);
+    if (reducedMotion.matches) draw(0, 0);
+  }
+
+  function drawIfStill() {
+    if (reducedMotion.matches) draw(0, 0);
+  }
+
+  function refreshSections() {
+    sections = [...document.querySelectorAll<HTMLElement>("[data-scene-section]")];
+    resize();
+    drawIfStill();
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
+  }
+
+  const resizeObserver = new ResizeObserver(() => {
+    resize();
+    drawIfStill();
+  });
+
+  refreshSections();
+  // Al llegar la tipografía, el texto puede cambiar de alto.
+  document.fonts.ready.then(() => {
+    if (isDisposed) return;
+    resize();
+    drawIfStill();
+  });
+  // Si se entra a mitad de página, la escena empieza en ese punto.
+  if (sections.length) {
+    progress = getScrollProgress(sections);
+    travel = getSectionTravel(sections[0]);
+  }
+  resizeObserver.observe(canvas);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("scroll", drawIfStill, { passive: true });
+  document.addEventListener("visibilitychange", updateLoop);
+  reducedMotion.addEventListener("change", updateLoop);
+  updateLoop();
+
+  function dispose() {
+    isDisposed = true;
+    renderer.setAnimationLoop(null);
+    resizeObserver.disconnect();
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("scroll", drawIfStill);
+    document.removeEventListener("visibilitychange", updateLoop);
+    reducedMotion.removeEventListener("change", updateLoop);
+
+    // Three.js no libera solo la memoria de la tarjeta gráfica.
+    scene.traverse((node) => {
+      if (node instanceof THREE.Mesh || node instanceof THREE.Points) {
+        node.geometry.dispose();
+        [node.material].flat().forEach((material) => {
+          if (material.map instanceof THREE.Texture) material.map.dispose();
+          material.dispose();
+        });
+      }
+    });
+    environment.dispose();
+    delete document.documentElement.dataset.scene;
+    renderer.dispose();
+  }
+
+  return { refreshSections, dispose };
+}

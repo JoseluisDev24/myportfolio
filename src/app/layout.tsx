@@ -1,29 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
-import { Poppins, Manrope, Syne } from "next/font/google";
-import Background from "@/components/layout/Background";
-import ParticlesBackground from "@/components/particles/ParticlesBackground";
+import { Schibsted_Grotesk } from "next/font/google";
+import SceneLoader from "@/components/scene/SceneLoader";
 import { siteName, siteUrl } from "@/lib/seo";
 
-const poppins = Poppins({
+const text = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-syne",
+  variable: "--font-text",
   display: "swap",
 });
 
@@ -83,16 +67,12 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${poppins.variable} ${manrope.variable} ${syne.variable}`}
+      className={text.variable}
     >
-      <body className="relative min-h-dvh bg-black text-white antialiased overflow-x-hidden">
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-          <Background />
-        </div>
+      <body className="relative min-h-dvh bg-ground text-ink antialiased overflow-x-hidden">
+        <SceneLoader />
 
-        <ParticlesBackground />
-
-        <div id="content" className="relative z-10 w-full max-w-8xl mx-auto ">
+        <div id="content" className="relative z-10 w-full">
           {children}
         </div>
       </body>
