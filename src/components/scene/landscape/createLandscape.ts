@@ -1,19 +1,31 @@
 import * as THREE from "three";
-import { lerp } from "../interpolation";
+import { clamp01, lerp } from "../interpolation";
 import { createPole } from "../objects/pole";
 import { createFireflies } from "./fireflies";
+import { createGate } from "./gate";
 import { createGrass } from "./grass";
 import { createGround } from "./ground";
-import { getHeight, LETTERS_Z, POLE_Z, RIDGE_HEIGHT } from "./height";
+import { GATE_X, GATE_Z, getHeight, GOAL_Z, LETTERS_Z, PITCH_HEIGHT, PITCH_X, PITCH_Z, POLE_Z, RIDGE_HEIGHT } from "./height";
 import { createNameLetters } from "./nameLetters";
+import { BALL_Z, createPitch } from "./pitch";
 import { createSky } from "./sky";
 
 const EYE_HEIGHT = 9;
 const TRAVEL_DISTANCE = 236;
+/** Dónde frena la cámara frente a la canchita. */
+const PITCH_STOP_Z = PITCH_Z + 80;
+/** Dónde frena frente a la tranquera. */
+const GATE_STOP_Z = GATE_Z + 70;
+/** En pantallas angostas se encuadra entre la caravana y el farol. */
+const GATE_FOCUS_X = GATE_X + 4.5;
+/** Cuánto se abre la cámara para no chocar el poste. */
+const POLE_DETOUR = 14;
 const POLE_SCALE = 0.4;
 const GRID_MAX_WIDTH = 1440;
 // El corte `md` de Tailwind, para cambiar junto con el resto de la página.
 const COMPACT_WIDTH = 768;
+// El corte `lg`: hasta acá el texto de los proyectos va debajo del objeto.
+const STACKED_WIDTH = 1024;
 const HEADER_HEIGHT = 64;
 const LETTERS_GAP = 30;
 const HALF_VIEW = Math.tan(Math.PI / 12);
@@ -22,6 +34,10 @@ interface LandscapeFrame {
   seconds: number;
   /** 0 en la portada, 1 frente al poste. */
   travel: number;
+  /** 0 frente al poste, 1 frente a la tranquera. */
+  gateTravel: number;
+  /** 0 frente a la tranquera, 1 frente a la canchita. */
+  pitchTravel: number;
   /** 0 se ve el campo, 1 queda solo el fondo liso. */
   veil: number;
   pointerX: number;
@@ -38,9 +54,16 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   let poleStart = 0;
   let poleEnd = 0;
   let aspect = 1;
+  // Parada en la canchita: lugar de la cámara y de la pelota.
+  let pitchCameraX = 0;
+  let pitchLookUp = 0;
+  let ballX = 0;
+  let gateCameraX = 0;
+  let gateLookUp = 0;
 
   const lamp = new THREE.Vector2(0, POLE_Z);
   const lettersSpan = new THREE.Vector2();
+  const ballSpot = new THREE.Vector2();
   const { object: letters, height: lettersRatio, top: lettersTop } = createNameLetters(["JOSÉ", "LUIS", "ROSANO"]);
 
   const { sky, cross, uniforms: skyUniforms } = createSky(isMobile);
@@ -51,8 +74,20 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   pole.object.scale.setScalar(POLE_SCALE);
   pole.object.position.set(0, getHeight(0, POLE_Z) + 25 * POLE_SCALE, POLE_Z);
 
+  const pitch = createPitch(ballSpot);
+  const gate = createGate();
+
   const field = new THREE.Group();
-  field.add(createGround(lamp, lettersSpan), grass, letters, fireflies, pole.object);
+  field.add(
+    createGround(lamp, lettersSpan, ballSpot),
+    grass,
+    letters,
+    fireflies,
+    pole.object,
+    pitch.object,
+    gate.object,
+    gate.light
+  );
 
   // Una lámina del color del fondo que tapa el campo para entrar y salir.
   const veilMaterial = new THREE.MeshBasicMaterial({
@@ -78,11 +113,19 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   /** `copyTop` es dónde empieza el texto de la portada, en píxeles. */
   function resize(width: number, height: number, viewportHeight: number, copyTop: number) {
     aspect = width / height;
-    isCompact = width < COMPACT_WIDTH;
+    // Igual que las media queries: el ancho cuenta la barra de scroll.
+    isCompact = window.innerWidth < COMPACT_WIDTH;
     startEyeHeight = isCompact ? 6 : 10;
     poleStart = isCompact ? 1.3 : 0.56;
     // En pantallas menos anchas el poste se corre a la derecha y deja lugar a la captura.
     poleEnd = isCompact ? 0.3 : THREE.MathUtils.clamp(0.4 + (1.9 - aspect) * 0.3, 0.4, 0.72);
+
+    // El arco y la pelota van a la izquierda; con el texto abajo, al centro.
+    const isStacked = window.innerWidth < STACKED_WIDTH;
+    const halfWidthAt = (distance: number) => HALF_VIEW * distance * aspect;
+    pitchCameraX = PITCH_X - (isStacked ? 0.1 : -0.5) * halfWidthAt(PITCH_STOP_Z - GOAL_Z);
+    ballX = pitchCameraX + (isStacked ? -0.35 : -0.42) * halfWidthAt(PITCH_STOP_Z - BALL_Z);
+    pitchLookUp = isStacked ? 0.12 : 0.03;
 
     let maxHeightShare: number;
     if (isCompact) {
@@ -102,6 +145,15 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     // El mismo ancho y margen que .site-grid en globals.css.
     const padding = THREE.MathUtils.clamp(width * 0.04, 20, 64);
     const margin = (Math.min(width, GRID_MAX_WIDTH) - 2 * padding) / width;
+    // La tranquera va en el hueco entre el texto y la captura.
+    gateCameraX = isStacked
+      ? GATE_FOCUS_X
+      : GATE_X - 0.1 * margin * halfWidthAt(GATE_STOP_Z - GATE_Z);
+    // Se mira más arriba o más abajo según el desnivel, para que la tranquera
+    // se apoye siempre a la misma altura de la pantalla.
+    const eye = getHeight(gateCameraX, GATE_STOP_Z) + EYE_HEIGHT;
+    const drop = Math.atan((eye - getHeight(GATE_X, GATE_Z)) / (GATE_STOP_Z - GATE_Z));
+    gateLookUp = drop - (isStacked ? 0.062 : 0.15);
     const halfHeight = HALF_VIEW * -LETTERS_Z;
     const halfWidth = halfHeight * aspect;
     const lettersWidth = Math.min(
@@ -125,21 +177,36 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     );
   }
 
-  function update({ seconds, travel, veil, pointerX, pointerY }: LandscapeFrame) {
+  function update({ seconds, travel, gateTravel, pitchTravel, veil, pointerX, pointerY }: LandscapeFrame) {
     landscape.visible = veil < 0.999;
     if (!landscape.visible) return;
 
-    const z = -travel * TRAVEL_DISTANCE;
+    const { smoothstep } = THREE.MathUtils;
+    const toGate = smoothstep(gateTravel, 0, 1);
+    const toPitch = smoothstep(pitchTravel, 0, 1);
+    const poleStopZ = -travel * TRAVEL_DISTANCE;
+    const z = lerp(lerp(poleStopZ, GATE_STOP_Z, toGate), PITCH_STOP_Z, toPitch);
+
     // La cámara se abre hacia la derecha y pasa por al lado de las letras.
-    const settle = THREE.MathUtils.smoothstep(travel, 0.1, 1);
-    const x = getCameraX(z, lerp(poleStart, poleEnd, settle));
-    const y = lerp(
+    const settle = smoothstep(travel, 0.1, 1);
+    const poleX = getCameraX(poleStopZ, lerp(poleStart, poleEnd, settle));
+    // Rodea el poste por la izquierda antes de ir hacia la tranquera.
+    const detour = Math.sin(Math.PI * clamp01(gateTravel / 0.6)) * POLE_DETOUR;
+    const gateX = lerp(poleX, gateCameraX, smoothstep(gateTravel, 0.4, 1)) - detour;
+    // Cruza la tranquera por el medio y recién después dobla hacia la cancha.
+    const throughGate = lerp(gateX, GATE_X, smoothstep(pitchTravel, 0, 0.22));
+    const x = lerp(throughGate, pitchCameraX, smoothstep(pitchTravel, 0.36, 1));
+
+    const walkY = lerp(
       RIDGE_HEIGHT + startEyeHeight,
       getHeight(x, z) + EYE_HEIGHT,
-      THREE.MathUtils.smoothstep(travel, 0, 0.75)
+      smoothstep(travel, 0, 0.75)
     );
+    const y = lerp(walkY, PITCH_HEIGHT + EYE_HEIGHT, smoothstep(pitchTravel, 0.6, 1));
     field.position.set(-x, -y, -z);
-    landscape.rotation.set(lerp(lookUp, isCompact ? 0.02 : -0.105, settle) + pointerY * 0.012, pointerX * 0.03, 0);
+    const poleLook = lerp(lookUp, isCompact ? 0.02 : -0.105, settle);
+    const look = lerp(lerp(poleLook, gateLookUp, toGate), pitchLookUp, toPitch);
+    landscape.rotation.set(look + pointerY * 0.012, pointerX * 0.03, 0);
     veilMaterial.opacity = veil;
 
     skyUniforms.time.value = seconds;
@@ -150,7 +217,9 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     grassUniforms.cameraZ.value = z;
     fireflyUniforms.cameraZ.value = z;
     pole.tick?.(seconds);
+    gate.update(seconds, gateTravel, pitchTravel);
+    pitch.update(pitchTravel, 0, ballX);
   }
 
-  return { object: landscape, resize, update };
+  return { object: landscape, textures: [...pitch.textures, ...gate.textures], resize, update };
 }

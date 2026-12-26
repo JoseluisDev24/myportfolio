@@ -12,14 +12,6 @@ interface ProjectsProps {
 export default function Projects({ dict, locale }: ProjectsProps) {
   const projects = [
     {
-      title: dict.projects.items.reserva5.title,
-      description: dict.projects.items.reserva5.description,
-      imageSrc: "/projects/reserva5.png",
-      tags: ["Next.js", "Framer Motion", "Tailwind", "Next Auth"],
-      liveUrl: "https://reservation-system-beta-blond.vercel.app/",
-      repoUrl: "https://github.com/JoseluisDev24/reservation-system.git",
-    },
-    {
       title: dict.projects.items.tradeUPclone.title,
       description: dict.projects.items.tradeUPclone.description,
       imageSrc: "/projects/tradeUp.png",

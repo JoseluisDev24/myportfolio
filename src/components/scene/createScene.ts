@@ -3,7 +3,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clamp01, damp } from "./interpolation";
 import { createLandscape } from "./landscape/createLandscape";
 import { createParticles } from "./particles";
-import { getScrollProgress, getSectionDepth, getSectionTravel } from "./scrollProgress";
+import { getScrollProgress, getSectionDepth, getSectionTravel, getTravelBetween } from "./scrollProgress";
 
 const MOBILE_WIDTH = 760;
 // El corte `lg` de Tailwind: desde acá el texto va al lado del poste.
@@ -48,10 +48,15 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
   const landscape = createLandscape(isMobile, CAMERA_DISTANCE);
   scene.add(landscape.object);
+  // Prepara todo de entrada: si no, la canchita traba el scroll al aparecer.
+  renderer.compile(scene, camera);
+  landscape.textures.forEach((texture) => renderer.initTexture(texture));
 
   let sections: HTMLElement[] = [];
   let progress = 0;
   let travel = 0;
+  let pitchTravel = 0;
+  let gateTravel = 0;
   // La escena aparece de a poco; el texto ya está desde el principio.
   let entrance = 0;
   let isDisposed = false;
@@ -74,13 +79,20 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     landscape.resize(width, height, canvas.height, copyTop);
   }
 
-  /** El campo acompaña hasta el final de la segunda sección, frente al poste. */
+  /** Cuánto se apaga el campo: 0 se ve entero, 1 quedan solo las partículas. */
   function getFieldExit() {
-    const [, project] = sections;
-    if (!project) return clamp01(progress / 0.7);
-    // Con el texto abajo, al subir pasa por delante del poste: se apaga antes.
-    if (canvas.clientWidth < SIDE_BY_SIDE_WIDTH) return clamp01(getSectionDepth(project) / 0.4);
-    return clamp01((progress - 1) / 0.7);
+    const last = sections.length - 1;
+    if (last === 0) return clamp01(progress / 0.7);
+    if (window.innerWidth >= SIDE_BY_SIDE_WIDTH) return clamp01((progress - last) / 0.7);
+
+    // Con el texto abajo, al subir pasa por delante del objeto: el campo se
+    // apaga mientras se lee y vuelve en el viaje a la sección siguiente.
+    return sections.slice(1).reduce((exit, section, i) => {
+      const reading = clamp01(getSectionDepth(section) / 0.4);
+      const next = sections[i + 2];
+      const leaving = next ? clamp01((getTravelBetween(section, next) - 0.4) / 0.3) : 0;
+      return Math.max(exit, reading * (1 - leaving));
+    }, 0);
   }
 
   /** La página puede cambiar con la escena andando: se compara en cada cuadro. */
@@ -105,12 +117,19 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const targetTravel = hasLandscape ? getSectionTravel(sections[0]) : 0;
     // Sin movimiento no hay viaje: se corta de la portada al poste.
     travel = isStill ? Math.round(targetTravel) : damp(travel, targetTravel, 5, deltaSeconds);
+    const [, polePart, gatePart, pitchPart] = sections;
+    const targetGate = gatePart ? getTravelBetween(polePart, gatePart) : 0;
+    gateTravel = isStill ? Math.round(targetGate) : damp(gateTravel, targetGate, 5, deltaSeconds);
+    const targetPitch = pitchPart ? getTravelBetween(gatePart, pitchPart) : 0;
+    pitchTravel = isStill ? Math.round(targetPitch) : damp(pitchTravel, targetPitch, 5, deltaSeconds);
     entrance = isStill ? 1 : clamp01(entrance + deltaSeconds / 1.4);
     const exit = hasLandscape ? getFieldExit() : 1;
     const veil = Math.max(1 - entrance, exit);
     landscape.update({
       seconds,
       travel,
+      pitchTravel,
+      gateTravel,
       veil,
       pointerX: pointer.smoothX,
       pointerY: pointer.smoothY,
@@ -175,6 +194,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   if (sections.length) {
     progress = getScrollProgress(sections);
     travel = getSectionTravel(sections[0]);
+    if (sections[2]) gateTravel = getTravelBetween(sections[1], sections[2]);
+    if (sections[3]) pitchTravel = getTravelBetween(sections[2], sections[3]);
   }
   resizeObserver.observe(canvas);
   window.addEventListener("pointermove", onPointerMove);
@@ -194,7 +215,12 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
     // Three.js no libera solo la memoria de la tarjeta gráfica.
     scene.traverse((node) => {
-      if (node instanceof THREE.Mesh || node instanceof THREE.Points) {
+      if (
+        node instanceof THREE.Mesh ||
+        node instanceof THREE.Points ||
+        node instanceof THREE.LineSegments ||
+        node instanceof THREE.Sprite
+      ) {
         node.geometry.dispose();
         [node.material].flat().forEach((material) => {
           if (material.map instanceof THREE.Texture) material.map.dispose();

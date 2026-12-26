@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { addMesh, drawTexture, type SceneObject } from "./helpers";
+import { drawTexture } from "./helpers";
 
 const PANEL_BLACK = [24, 26, 30];
 const PANEL_WHITE = [240, 238, 232];
@@ -37,20 +37,27 @@ function drawPanels(context: CanvasRenderingContext2D) {
       const v = (y / height) * Math.PI;
       direction.set(-Math.cos(u) * Math.sin(v), Math.cos(v), Math.sin(u) * Math.sin(v));
 
-      let nearest = 9;
-      let second = 9;
-      let isBlack = false;
+      // Se comparan cosenos, que son baratos; el ángulo se saca solo al final.
+      let pentagon = -1;
+      let hexagon = -1;
+      let nextHexagon = -1;
       for (const { center, isPentagon } of panels) {
-        const angle =
-          Math.acos(Math.min(1, center.dot(direction))) + (isPentagon ? 0.055 : 0);
-        if (angle < nearest) {
-          second = nearest;
-          nearest = angle;
-          isBlack = isPentagon;
-        } else if (angle < second) {
-          second = angle;
+        const cosine = center.dot(direction);
+        if (isPentagon) {
+          pentagon = Math.max(pentagon, cosine);
+        } else if (cosine > hexagon) {
+          nextHexagon = hexagon;
+          hexagon = cosine;
+        } else if (cosine > nextHexagon) {
+          nextHexagon = cosine;
         }
       }
+      const toAngle = (cosine: number) => Math.acos(Math.min(1, cosine));
+      const toPentagon = toAngle(pentagon) + 0.055;
+      const toHexagon = toAngle(hexagon);
+      const isBlack = toPentagon < toHexagon;
+      const nearest = Math.min(toPentagon, toHexagon);
+      const second = isBlack ? toHexagon : Math.min(toPentagon, toAngle(nextHexagon));
 
       const blend = Math.min(1, (second - nearest) / 0.035);
       const panelColor = isBlack ? PANEL_BLACK : PANEL_WHITE;
@@ -65,10 +72,8 @@ function drawPanels(context: CanvasRenderingContext2D) {
   context.putImageData(image, 0, 0);
 }
 
-export function createBall(): SceneObject {
-  const object = new THREE.Group();
-  const ball = addMesh(
-    object,
+export function createBall() {
+  return new THREE.Mesh(
     new THREE.SphereGeometry(8.5, 64, 40),
     new THREE.MeshPhysicalMaterial({
       map: drawTexture(512, 256, drawPanels),
@@ -76,10 +81,4 @@ export function createBall(): SceneObject {
       clearcoat: 0.6,
     })
   );
-  return {
-    object,
-    tick: (seconds) => {
-      ball.rotation.set(seconds * 0.35, seconds * 0.22, 0);
-    },
-  };
 }

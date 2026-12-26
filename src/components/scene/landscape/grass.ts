@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { heightGLSL, lampGLSL, LETTERS_Z } from "./height";
+import { GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z } from "./height";
 
 /**
  * Miles de pastos que son copias de una sola hoja. Los que quedan atrás de la
@@ -56,6 +56,11 @@ export function createGrass(
         size *= mix(0.45, 1.0, smoothstep(16.0, 45.0, distanceAhead));
         // Alrededor de las letras el pasto está cortado.
         size *= mix(0.2, 1.0, smoothstep(10.0, 45.0, abs(root.y - (${LETTERS_Z.toFixed(1)}))));
+        // En la cancha no crece, y alrededor está corto.
+        size *= smoothstep(1.0, 22.0, getPitchEdge(root));
+        // Frente a la tranquera está pisado, así se lee la caravana.
+        vec2 toGate = (root - vec2(${GATE_X.toFixed(1)}, ${(GATE_Z + 8).toFixed(1)})) / vec2(1.3, 1.0);
+        size *= mix(0.28, 1.0, smoothstep(9.0, 24.0, length(toGate)));
         float gust = sin(time * 0.7 + root.x * 0.035 + root.y * 0.05);
         float flutter = sin(time * 2.1 + blade.w * 40.0) * 0.18;
         float bend = (0.35 + gust * 0.35 + flutter + (blade.w - 0.5) * 0.7) * tip * tip;

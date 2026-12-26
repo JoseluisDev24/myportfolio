@@ -6,6 +6,13 @@ export function getSectionTravel(section: HTMLElement): number {
   return clamp01(-top / Math.max(1, height));
 }
 
+/** Viaje entre dos secciones: empieza cuando la anterior termina de leerse. */
+export function getTravelBetween(previous: HTMLElement, next: HTMLElement): number {
+  const { top } = next.getBoundingClientRect();
+  const distance = window.innerHeight + top - previous.getBoundingClientRect().bottom;
+  return clamp01(1 - top / distance);
+}
+
 /** Pantallas recorridas dentro de una sección. Negativo si todavía no llegó. */
 export const getSectionDepth = (section: HTMLElement): number =>
   -section.getBoundingClientRect().top / window.innerHeight;

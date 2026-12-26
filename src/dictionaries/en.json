@@ -27,6 +27,23 @@
     "demo": "See sample barbershop",
     "imageAlt": "Turnafy booking screen on a phone, in Spanish: a chosen service and the calendar with January 13 selected."
   },
+  "reserva5": {
+    "title": "Reservá5",
+    "summary": "Bookings for football and padel courts. Players see each court's free hours and book without calling anyone.",
+    "role": "Before confirming, the server checks that the slot is still free. Courts, prices and opening hours are managed from a panel.",
+    "stack": "Next.js, Auth.js and MongoDB.",
+    "open": "Open Reservá5",
+    "code": "See the code",
+    "imageAlt": "Reservá5 court list, in Spanish, with a photo, capacity and hourly price for each court."
+  },
+  "ruralData": {
+    "title": "RuralData",
+    "status": "Under construction",
+    "summary": "Livestock traceability for Uruguayan ranchers. It shows which animals are cleared for shipment, which are not, and why.",
+    "role": "Designed for phones. Once finished, it will record data out in the field even without signal.",
+    "stack": "React, TypeScript and Supabase.",
+    "imageAlt": "RuralData home screen on a phone, in Spanish, with sample data: animals registered, in withdrawal period, cleared and not cleared for shipment."
+  },
   "about": {
     "title": "About Me",
     "description": "Fullstack Developer from Uruguay with over 3 years of continuous web development learning. I enjoy building real products from scratch, learning in the process, and collaborating with teams that aim to grow together.",

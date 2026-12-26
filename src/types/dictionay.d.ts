@@ -19,6 +19,23 @@ declare global {
       resume: string;
       contact: string;
     };
+    reserva5: {
+      title: string;
+      summary: string;
+      role: string;
+      stack: string;
+      open: string;
+      code: string;
+      imageAlt: string;
+    };
+    ruralData: {
+      title: string;
+      status: string;
+      summary: string;
+      role: string;
+      stack: string;
+      imageAlt: string;
+    };
     turnafy: {
       title: string;
       summary: string;

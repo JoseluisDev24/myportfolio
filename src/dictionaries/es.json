@@ -27,6 +27,23 @@
     "demo": "Ver barbería de ejemplo",
     "imageAlt": "Pantalla de reserva de Turnafy en el celular: un servicio elegido y el calendario con el 13 de enero seleccionado."
   },
+  "reserva5": {
+    "title": "Reservá5",
+    "summary": "Reservas de canchas de fútbol y pádel. Se ven los horarios libres de cada cancha y se reserva sin llamar a nadie.",
+    "role": "Antes de confirmar, el servidor revisa que el horario siga libre. Desde un panel se cargan las canchas, los precios y los horarios.",
+    "stack": "Next.js, Auth.js y MongoDB.",
+    "open": "Abrir Reservá5",
+    "code": "Ver el código",
+    "imageAlt": "Lista de canchas de Reservá5, con foto, capacidad y precio por hora de cada una."
+  },
+  "ruralData": {
+    "title": "RuralData",
+    "status": "En construcción",
+    "summary": "Trazabilidad ganadera para productores uruguayos. Muestra qué animales están aptos para embarque, cuáles no y por qué.",
+    "role": "Está pensada para el celular. Cuando esté lista, va a registrar los datos en el campo aunque no haya señal.",
+    "stack": "React, TypeScript y Supabase.",
+    "imageAlt": "Inicio de RuralData en el celular, con datos de ejemplo: animales registrados, en carencia, aptos y no aptos para embarque."
+  },
   "about": {
     "title": "Sobre Mí",
     "description": "Desarrollador Fullstack de Uruguay con más de 3 años formándome en desarrollo web. Disfruto construir productos reales desde cero, aprender en el proceso y colaborar con equipos que busquen crecer juntos.",
