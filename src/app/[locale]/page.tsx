@@ -13,12 +13,12 @@ export async function generateMetadata({
 
   const title =
     locale === "es"
-      ? "Jose Rosano | Desarrollador Full-Stack"
-      : "Jose Rosano | Full-Stack Developer";
+      ? "José Rosano | Desarrollador Full-Stack"
+      : "José Rosano | Full-Stack Developer";
   const description =
     locale === "es"
-      ? "Portafolio de Jose Rosano, desarrollador Full-Stack de Uruguay especializado en Next.js, React y TypeScript. Descubrí mis proyectos, servicios y contacto."
-      : "Portfolio of Jose Rosano, a full-stack developer from Uruguay specializing in Next.js, React and TypeScript. Explore my projects, services and contact info.";
+      ? "Portafolio de José Rosano, desarrollador Full-Stack de Uruguay especializado en Next.js, React y TypeScript. Descubrí mis proyectos, servicios y contacto."
+      : "Portfolio of José Rosano, a full-stack developer from Uruguay specializing in Next.js, React and TypeScript. Explore my projects, services and contact info.";
 
   return {
     title: { absolute: title },
@@ -53,7 +53,7 @@ export default async function Home({ params }: LocaleParams) {
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Jose Rosano",
+    name: "José Rosano",
     url: `${siteUrl}/${locale}`,
     image: `${siteUrl}/perfil-arms2.png`,
     jobTitle:

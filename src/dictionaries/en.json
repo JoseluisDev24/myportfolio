@@ -11,9 +11,9 @@
     "soundOff": "Mute"
   },
   "hero": {
-    "name": "Jose Luis Rosano",
+    "name": "José Luis Rosano",
     "role": "Fullstack developer",
-    "intro": "Web applications end to end: interface, server and database.",
+    "intro": "Web applications, end to end.",
     "projects": "See projects",
     "resume": "Download resume",
     "contact": "Get in touch"
@@ -181,7 +181,7 @@
       }
     },
     "bottom": {
-      "copyright": "Jose Rosano.",
+      "copyright": "José Rosano.",
       "builtWith": "Built with Next.js & Tailwind",
       "backToTop": "Back to top"
     }

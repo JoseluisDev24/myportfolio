@@ -62,26 +62,27 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
           JR<span className="text-brand">Dev</span>
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
-          {links}
-          <li className="ml-4">
-            <ToggleSound dict={dict} />
-          </li>
-          <li>
-            <ToggleLanguage currentLocale={locale} />
-          </li>
-        </ul>
+        <div className="flex items-center gap-4 lg:gap-6">
+          <ul className="hidden items-center gap-8 lg:flex">
+            {links}
+            <li className="ml-4">
+              <ToggleLanguage currentLocale={locale} />
+            </li>
+          </ul>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setIsOpen((open) => !open)}
-          className="nav-link cursor-pointer lg:hidden"
-        >
-          {isOpen ? dict.header.close : dict.header.menu}
-        </button>
+          <ToggleSound dict={dict} />
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+            className="nav-link cursor-pointer lg:hidden"
+          >
+            {isOpen ? dict.header.close : dict.header.menu}
+          </button>
+        </div>
 
         <ul
           id="mobile-menu"
@@ -90,9 +91,6 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
         >
           {links}
           <li className="mt-4 text-lg">
-            <ToggleSound dict={dict} />
-          </li>
-          <li className="text-lg">
             <ToggleLanguage currentLocale={locale} />
           </li>
         </ul>

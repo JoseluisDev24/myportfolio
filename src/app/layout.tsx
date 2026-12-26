@@ -12,24 +12,24 @@ const text = Schibsted_Grotesk({
 });
 
 const defaultDescription =
-  "Portfolio of Jose Rosano, a full-stack developer specializing in Next.js, React and TypeScript.";
+  "Portfolio of José Rosano, a full-stack developer specializing in Next.js, React and TypeScript.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Jose Rosano | Full-Stack Developer",
+    default: "José Rosano | Full-Stack Developer",
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
-  authors: [{ name: "Jose Rosano", url: siteUrl }],
-  creator: "Jose Rosano",
+  authors: [{ name: "José Rosano", url: siteUrl }],
+  creator: "José Rosano",
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
   openGraph: {
-    title: "Jose Rosano | Full-Stack Developer",
+    title: "José Rosano | Full-Stack Developer",
     description: defaultDescription,
     url: siteUrl,
     siteName,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         url: "/portfolio.png",
         width: 273,
         height: 554,
-        alt: "Jose Rosano | Full-Stack Developer",
+        alt: "José Rosano | Full-Stack Developer",
       },
     ],
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Jose Rosano | Full-Stack Developer",
+    title: "José Rosano | Full-Stack Developer",
     description: defaultDescription,
     images: ["/portfolio.png"],
   },

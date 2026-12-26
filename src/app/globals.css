@@ -82,10 +82,44 @@ body {
     transition: color 150ms ease-out;
   }
 
+  /* Las barras de los auriculares: bajas en silencio, en movimiento con música. */
+  .sound-bars path {
+    transform: scaleY(0.2);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 300ms ease-out;
+  }
+
+  .sound-bars[data-playing="true"] path {
+    transform: scaleY(0.8);
+    animation: sound-bar 900ms ease-in-out infinite alternate;
+  }
+
+  .sound-bars[data-playing="true"] path:nth-child(2) {
+    animation-duration: 700ms;
+    animation-delay: -350ms;
+  }
+
+  .sound-bars[data-playing="true"] path:nth-child(3) {
+    animation-duration: 1100ms;
+    animation-delay: -600ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sound-bars[data-playing="true"] path {
+      animation: none;
+    }
+  }
+
   .nav-link:hover,
   .text-link:hover {
     color: var(--color-brand);
   }
+}
+
+@keyframes sound-bar {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
 }
 
 @keyframes fadeIn {

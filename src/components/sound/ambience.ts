@@ -1,11 +1,4 @@
-/** El campo de noche, generado por código: no hay archivos de audio. */
 const { PI, sin, random } = Math;
-
-export interface Ambience {
-  /** `field`: volumen del campo, de 0 a 1. `pole`: cercanía al poste, de 0 a 1. */
-  setPlace: (field: number, pole: number) => void;
-  fadeTo: (volume: number) => void;
-}
 
 function createBuffer(
   context: BaseAudioContext,
@@ -66,7 +59,8 @@ const createNoise = (context: BaseAudioContext, seconds: number) =>
     for (let i = 0; i < samples.length; i++) samples[i] = random() * 2 - 1;
   });
 
-export function createAmbience(context: BaseAudioContext): Ambience {
+/** El campo de noche, generado por código: grillos, ranas y viento. */
+export function createAmbience(context: BaseAudioContext, field: AudioNode) {
   const createGain = (value: number, output: AudioNode) => {
     const gain = context.createGain();
     gain.gain.value = value;
@@ -90,21 +84,15 @@ export function createAmbience(context: BaseAudioContext): Ambience {
     source.start();
   };
 
-  const oscillate = (frequency: number, output: AudioNode | AudioParam) => {
-    const oscillator = context.createOscillator();
-    oscillator.frequency.value = frequency;
-    // connect() tiene dos firmas y TypeScript pide elegir una.
-    if (output instanceof AudioParam) oscillator.connect(output);
-    else oscillator.connect(output);
-    oscillator.start();
-  };
-
   /** Mueve un parámetro despacio, hacia arriba y hacia abajo. */
   const sway = (param: AudioParam, frequency: number, amount: number) => {
     const depth = context.createGain();
     depth.gain.value = amount;
     depth.connect(param);
-    oscillate(frequency, depth);
+    const oscillator = context.createOscillator();
+    oscillator.frequency.value = frequency;
+    oscillator.connect(depth);
+    oscillator.start();
   };
 
   const pan = (position: number, output: AudioNode) => {
@@ -113,9 +101,6 @@ export function createAmbience(context: BaseAudioContext): Ambience {
     panner.connect(output);
     return panner;
   };
-
-  const master = createGain(0, context.destination);
-  const field = createGain(1, master);
 
   // Duraciones distintas: las vueltas no coinciden y no se nota la repetición.
   const crickets = [
@@ -142,18 +127,4 @@ export function createAmbience(context: BaseAudioContext): Ambience {
   const rustle = createGain(0.007, field);
   sway(rustle.gain, 0.07, 0.005);
   loop(noise, createFilter("bandpass", 2600, rustle));
-
-  // La red uruguaya es de 50 Hz y las lámparas zumban al doble, 100 Hz.
-  const hum = createGain(0, master);
-  for (const [frequency, volume] of [[100, 0.5], [200, 0.3], [300, 0.22], [500, 0.1]]) {
-    oscillate(frequency, createGain(volume, hum));
-  }
-
-  return {
-    setPlace: (fieldVolume, pole) => {
-      field.gain.setTargetAtTime(fieldVolume, context.currentTime, 0.4);
-      hum.gain.setTargetAtTime(pole ** 3 * 0.05, context.currentTime, 0.3);
-    },
-    fadeTo: (volume) => master.gain.setTargetAtTime(volume, context.currentTime, volume ? 0.7 : 0.2),
-  };
 }

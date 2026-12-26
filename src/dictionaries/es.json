@@ -11,9 +11,9 @@
     "soundOff": "Silenciar"
   },
   "hero": {
-    "name": "Jose Luis Rosano",
+    "name": "José Luis Rosano",
     "role": "Desarrollador fullstack",
-    "intro": "Aplicaciones web de punta a punta: interfaz, servidor y base de datos.",
+    "intro": "Aplicaciones web de punta a punta.",
     "projects": "Ver proyectos",
     "resume": "Descargar currículum",
     "contact": "Escribirme"
@@ -175,7 +175,7 @@
       }
     },
     "bottom": {
-      "copyright": "Jose Rosano.",
+      "copyright": "José Rosano.",
       "builtWith": "Construido con Next.js y Tailwind",
       "backToTop": "Volver arriba"
     }

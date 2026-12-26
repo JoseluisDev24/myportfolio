@@ -41,7 +41,7 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
 
   const lamp = new THREE.Vector2(0, POLE_Z);
   const lettersSpan = new THREE.Vector2();
-  const { object: letters, height: lettersRatio } = createNameLetters(["JOSE", "LUIS", "ROSANO"]);
+  const { object: letters, height: lettersRatio, top: lettersTop } = createNameLetters(["JOSÉ", "LUIS", "ROSANO"]);
 
   const { sky, cross, uniforms: skyUniforms } = createSky(isMobile ? 900 : 2600);
   const { grass, uniforms: grassUniforms } = createGrass(isMobile ? 20000 : 70000, lamp, lettersSpan);
@@ -105,7 +105,8 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     const halfWidth = halfHeight * aspect;
     const lettersWidth = Math.min(
       margin * halfWidth * (isCompact ? 2 : 1.12),
-      (halfHeight * 2 * maxHeightShare) / lettersRatio
+      // En celular el nombre llega cerca del menú: ahí también cuenta la tilde.
+      (halfHeight * 2 * maxHeightShare) / (isCompact ? lettersTop : lettersRatio)
     );
     const lettersX = getCameraX(0, poleStart) - margin * halfWidth;
     letters.scale.setScalar(lettersWidth);

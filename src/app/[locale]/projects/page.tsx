@@ -15,12 +15,12 @@ export async function generateMetadata({
 
   const title =
     locale === "es"
-      ? "Proyectos | Jose Rosano"
-      : "Projects | Jose Rosano";
+      ? "Proyectos | José Rosano"
+      : "Projects | José Rosano";
   const description =
     locale === "es"
-      ? "Explorá todos los proyectos de Jose Rosano: aplicaciones full-stack con Next.js, React, Tailwind CSS y más."
-      : "Explore all of Jose Rosano's projects: full-stack applications built with Next.js, React, Tailwind CSS and more.";
+      ? "Explorá todos los proyectos de José Rosano: aplicaciones full-stack con Next.js, React, Tailwind CSS y más."
+      : "Explore all of José Rosano's projects: full-stack applications built with Next.js, React, Tailwind CSS and more.";
 
   return {
     title: { absolute: title },

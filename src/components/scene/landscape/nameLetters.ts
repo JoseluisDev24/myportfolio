@@ -88,15 +88,20 @@ export function createNameLetters(texts: string[]) {
   const scale = 1 / Math.max(...rows.map(({ width }) => width));
   const rowStep = CAP_HEIGHT + ROW_GAP;
 
+  // La tilde de la fila de arriba sobresale de la altura de las mayúsculas.
+  let top = 0;
+
   rows.reverse().forEach(({ geometries }, index) => {
     for (const geometry of geometries) {
       geometry.translate(0, index * rowStep, 0);
       geometry.scale(scale, scale, scale);
+      geometry.computeBoundingBox();
+      top = Math.max(top, geometry.boundingBox?.max.y ?? 0);
       object.add(new THREE.Mesh(geometry, material));
     }
   });
 
   const height = (rows.length * rowStep - ROW_GAP) * scale;
   material.uniforms.rowsHeight.value = height;
-  return { object, height };
+  return { object, height, top };
 }

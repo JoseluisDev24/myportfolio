@@ -15,8 +15,8 @@ export async function generateMetadata({
 
   const title =
     locale === "es"
-      ? "Servicios | Jose Rosano"
-      : "Services | Jose Rosano";
+      ? "Servicios | José Rosano"
+      : "Services | José Rosano";
   const description =
     locale === "es"
       ? "Sitios web listos para tu negocio: landing de negocio, sitio web corporativo y tienda online. Elegí, personalizá y publicá."
