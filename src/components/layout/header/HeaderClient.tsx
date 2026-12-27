@@ -72,7 +72,7 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
   const about: MenuItem = { name: dict.header.about, href: `/${locale}#about` };
   const resume: MenuItem = {
     name: dict.header.resume,
-    href: "/JoseluisRosanoCV.pdf",
+    href: dict.hero.resumeFile,
     target: "_blank",
   };
   const contact: MenuItem = { name: dict.header.contact, href: `/${locale}#contact` };

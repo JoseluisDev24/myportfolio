@@ -16,10 +16,11 @@
     "intro": "Web applications, end to end.",
     "projects": "See projects",
     "resume": "Download resume",
+    "resumeFile": "/JoseluisRosanoResume.pdf",
     "contact": "Get in touch",
     "scroll": "Scroll to walk through the field.",
-    "soundOn": "Better with music",
-    "soundOff": "Mute the music"
+    "soundOn": "Listen to the night",
+    "soundOff": "Mute"
   },
   "turnafy": {
     "title": "Turnafy",
@@ -43,7 +44,7 @@
     "title": "RuralData",
     "status": "In development",
     "summary": "Livestock traceability for Uruguayan ranchers. It shows which animals are cleared for shipment, which are not, and why.",
-    "role": "Designed for phones. Once finished, it will record data out in the field even without signal.",
+    "role": "Designed for phones. Once finished, it will record data out in the field even without signal. We are a team of two: I built the database, the login and the navigation.",
     "stack": "React, TypeScript and Supabase.",
     "imageAlt": "RuralData home screen on a phone, in Spanish, with sample data: animals registered, in withdrawal period, cleared and not cleared for shipment."
   },

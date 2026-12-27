@@ -16,10 +16,11 @@
     "intro": "Aplicaciones web de punta a punta.",
     "projects": "Ver proyectos",
     "resume": "Descargar currículum",
+    "resumeFile": "/JoseluisRosanoCV.pdf",
     "contact": "Escribirme",
     "scroll": "Bajá para recorrer el campo.",
-    "soundOn": "Se disfruta más con música",
-    "soundOff": "Silenciar la música"
+    "soundOn": "Escuchá la noche",
+    "soundOff": "Silenciar"
   },
   "turnafy": {
     "title": "Turnafy",
@@ -43,7 +44,7 @@
     "title": "RuralData",
     "status": "En desarrollo",
     "summary": "Trazabilidad ganadera para productores uruguayos. Muestra qué animales están aptos para embarque, cuáles no y por qué.",
-    "role": "Está pensada para el celular. Cuando esté lista, va a registrar los datos en el campo aunque no haya señal.",
+    "role": "Está pensada para el celular. Cuando esté lista, va a registrar los datos en el campo aunque no haya señal. Somos dos en el equipo: hice la base de datos, el inicio de sesión y la navegación.",
     "stack": "React, TypeScript y Supabase.",
     "imageAlt": "Inicio de RuralData en el celular, con datos de ejemplo: animales registrados, en carencia, aptos y no aptos para embarque."
   },

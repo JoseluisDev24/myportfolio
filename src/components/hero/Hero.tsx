@@ -5,7 +5,7 @@ interface HeroProps {
 }
 
 export default function Hero({ dict }: HeroProps) {
-  const { name, role, intro, projects, resume, contact } = dict.hero;
+  const { name, role, intro, projects, resume, resumeFile, contact } = dict.hero;
 
   return (
     // El alto extra es el camino por el campo hasta el poste.
@@ -32,7 +32,7 @@ export default function Hero({ dict }: HeroProps) {
             </li>
             <li>
               <a
-                href="/JoseluisRosanoCV.pdf"
+                href={resumeFile}
                 download
                 className="text-link inline-flex min-h-11 items-center"
               >

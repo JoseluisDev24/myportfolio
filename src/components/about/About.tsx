@@ -38,7 +38,7 @@ export default function About({ dict }: AboutProps) {
           <ul className="mt-4 flex flex-wrap gap-x-7">
             <li>
               <a
-                href="/JoseluisRosanoCV.pdf"
+                href={dict.hero.resumeFile}
                 download
                 className="text-link inline-flex min-h-11 items-center"
               >

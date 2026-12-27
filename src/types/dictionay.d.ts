@@ -27,6 +27,8 @@ declare global {
       intro: string;
       projects: string;
       resume: string;
+      /** El PDF en el idioma de la página. */
+      resumeFile: string;
       contact: string;
       scroll: string;
       soundOn: string;

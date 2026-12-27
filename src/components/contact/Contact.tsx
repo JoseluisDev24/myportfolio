@@ -44,7 +44,7 @@ export default function Contact({ dict, locale }: ContactProps) {
           </li>
           <li>
             <a
-              href="/JoseluisRosanoCV.pdf"
+              href={dict.hero.resumeFile}
               download
               className="text-link inline-flex min-h-11 items-center"
             >
