@@ -143,7 +143,7 @@ export default function AllProjects({ dict, locale }: AllProjectsProps) {
   ];
 
   return (
-    <main className="site-grid pt-10 pb-24 lg:pt-16">
+    <main id="main" tabIndex={-1} className="site-grid pt-10 pb-24 lg:pt-16">
       <h1 className="max-w-[14ch] text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.03em]">
         {projects.allTitle}
       </h1>

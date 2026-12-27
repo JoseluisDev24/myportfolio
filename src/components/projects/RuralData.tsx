@@ -24,8 +24,8 @@ export default function RuralData({ dict }: RuralDataProps) {
           </h3>
           <p className="mt-3 text-lg font-semibold">{status}</p>
           <p className="mt-5 text-lg leading-relaxed">{summary}</p>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{role}</p>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{stack}</p>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft lg:text-[#c2c5c8]">{role}</p>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft lg:text-[#c2c5c8]">{stack}</p>
         </div>
 
         <Image

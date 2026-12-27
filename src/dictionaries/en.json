@@ -7,7 +7,8 @@
     "menu": "Menu",
     "close": "Close",
     "soundOn": "Turn sound on",
-    "soundOff": "Mute"
+    "soundOff": "Mute",
+    "skip": "Skip to content"
   },
   "hero": {
     "name": "José Luis Rosano",
@@ -40,7 +41,7 @@
   },
   "ruralData": {
     "title": "RuralData",
-    "status": "Under construction",
+    "status": "In development",
     "summary": "Livestock traceability for Uruguayan ranchers. It shows which animals are cleared for shipment, which are not, and why.",
     "role": "Designed for phones. Once finished, it will record data out in the field even without signal.",
     "stack": "React, TypeScript and Supabase.",
@@ -58,6 +59,8 @@
     "description": "Fullstack Developer from Uruguay with over 3 years of continuous web development learning. I enjoy building real products from scratch, learning in the process, and collaborating with teams that aim to grow together.",
     "email": "joseluis24dev@gmail.com",
     "stack": "React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Supabase and Tailwind.",
+    "workIntro": "I currently work on",
+    "work": "a Uruguayan marketplace for trading cards. My language filter, seller delivery preferences and low-stock alerts are already in production.",
     "github": "See my GitHub"
   },
   "projects": {
@@ -167,10 +170,6 @@
       }
     }
   },
-  "repositories": {
-    "title": "Latest Repositories",
-    "viewOnGitHub": "View on GitHub"
-  },
   "contact": {
     "title": "Let's talk",
     "description": "If you're building something interesting, tell me about it.",
@@ -180,10 +179,5 @@
   "footer": {
     "copyright": "José Rosano",
     "backToTop": "Back to top"
-  },
-  "language": {
-    "switchTo": "Switch to",
-    "spanish": "Spanish",
-    "english": "English"
   }
 }

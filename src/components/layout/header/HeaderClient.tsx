@@ -79,6 +79,9 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-20 w-full">
+      <a href="#main" className="skip-link">
+        {dict.header.skip}
+      </a>
       <div
         aria-hidden
         data-scrolled={isScrolled}

@@ -7,7 +7,8 @@
     "menu": "Menú",
     "close": "Cerrar",
     "soundOn": "Activar sonido",
-    "soundOff": "Silenciar"
+    "soundOff": "Silenciar",
+    "skip": "Saltar al contenido"
   },
   "hero": {
     "name": "José Luis Rosano",
@@ -40,7 +41,7 @@
   },
   "ruralData": {
     "title": "RuralData",
-    "status": "En construcción",
+    "status": "En desarrollo",
     "summary": "Trazabilidad ganadera para productores uruguayos. Muestra qué animales están aptos para embarque, cuáles no y por qué.",
     "role": "Está pensada para el celular. Cuando esté lista, va a registrar los datos en el campo aunque no haya señal.",
     "stack": "React, TypeScript y Supabase.",
@@ -58,6 +59,8 @@
     "description": "Desarrollador Fullstack de Uruguay con más de 3 años formándome en desarrollo web. Disfruto construir productos reales desde cero, aprender en el proceso y colaborar con equipos que busquen crecer juntos.",
     "email": "joseluis24dev@gmail.com",
     "stack": "React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Supabase y Tailwind.",
+    "workIntro": "Hoy trabajo en",
+    "work": "un marketplace uruguayo de cartas coleccionables. Ya están en producción mi filtro por idioma, la preferencia de entrega de los vendedores y el aviso de stock bajo.",
     "github": "Ver mi GitHub"
   },
   "projects": {
@@ -167,10 +170,6 @@
       }
     }
   },
-  "repositories": {
-    "title": "Últimos Repositorios",
-    "viewOnGitHub": "Ver en GitHub"
-  },
   "contact": {
     "title": "¿Hablamos?",
     "description": "Si estás armando algo interesante, contame.",
@@ -180,10 +179,5 @@
   "footer": {
     "copyright": "José Rosano",
     "backToTop": "Volver arriba"
-  },
-  "language": {
-    "switchTo": "Cambiar a",
-    "spanish": "Español",
-    "english": "Inglés"
   }
 }

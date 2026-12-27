@@ -19,6 +19,7 @@ declare global {
       close: string;
       soundOn: string;
       soundOff: string;
+      skip: string;
     };
     hero: {
       name: string;
@@ -69,6 +70,9 @@ declare global {
       description: string;
       email: string;
       stack: string;
+      /** Rodean el enlace a TCG Market. */
+      workIntro: string;
+      work: string;
       github: string;
     };
     projects: {
@@ -122,10 +126,6 @@ declare global {
         barbershopApp: ServiceItem;
       };
     };
-    repositories: {
-      title: string;
-      viewOnGitHub: string;
-    };
     contact: {
       title: string;
       description: string;
@@ -135,11 +135,6 @@ declare global {
     footer: {
       copyright: string;
       backToTop: string;
-    };
-    language: {
-      switchTo: string;
-      spanish: string;
-      english: string;
     };
   }
 }

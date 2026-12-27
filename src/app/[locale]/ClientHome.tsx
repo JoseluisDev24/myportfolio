@@ -20,7 +20,7 @@ export default function ClientHome({ dict, locale }: ClientHomeProps) {
     <>
       <Header dict={dict} locale={locale} />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero dict={dict} />
         <section id="projects" aria-labelledby="projects-title" className="relative">
           <ProjectsTitle dict={dict} />

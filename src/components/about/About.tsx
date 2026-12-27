@@ -4,7 +4,7 @@ interface AboutProps {
 
 /** El margen de arriba es el camino desde la canchita hasta el fogón. */
 export default function About({ dict }: AboutProps) {
-  const { title, description, stack, github } = dict.about;
+  const { title, description, stack, workIntro, work, github } = dict.about;
 
   return (
     <section
@@ -22,7 +22,19 @@ export default function About({ dict }: AboutProps) {
             {title}
           </h2>
           <p className="mt-6 text-lg leading-relaxed">{description}</p>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{stack}</p>
+          <p className="mt-4 text-lg leading-relaxed">
+            {workIntro}{" "}
+            <a
+              href="https://tcgmarket.uy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              TCG Market
+            </a>
+            , {work}
+          </p>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft lg:text-[#c2c5c8]">{stack}</p>
           <ul className="mt-4 flex flex-wrap gap-x-7">
             <li>
               <a

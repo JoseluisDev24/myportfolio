@@ -11,45 +11,16 @@ const text = Schibsted_Grotesk({
   display: "swap",
 });
 
-const defaultDescription =
-  "Portfolio of José Rosano, a full-stack developer specializing in Next.js, React and TypeScript.";
-
+// El título, la descripción y la imagen los define cada página con `createMetadata`.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "José Rosano | Full-Stack Developer",
-    template: `%s | ${siteName}`,
-  },
-  description: defaultDescription,
+  title: siteName,
   authors: [{ name: "José Rosano", url: siteUrl }],
   creator: "José Rosano",
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  openGraph: {
-    title: "José Rosano | Full-Stack Developer",
-    description: defaultDescription,
-    url: siteUrl,
-    siteName,
-    images: [
-      {
-        url: "/portfolio.png",
-        width: 273,
-        height: 554,
-        alt: "José Rosano | Full-Stack Developer",
-      },
-    ],
-    locale: "en_US",
-    alternateLocale: ["es_UY"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "José Rosano | Full-Stack Developer",
-    description: defaultDescription,
-    images: ["/portfolio.png"],
   },
 };
 

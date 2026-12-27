@@ -98,6 +98,28 @@ body {
     }
   }
 
+  /* Solo aparece con el teclado: es lo primero que recibe foco. */
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 30;
+    border-radius: 3px;
+    background: var(--color-ink);
+    padding: 0.75rem 1rem;
+    color: var(--color-ground);
+    font-weight: 600;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  #main:focus {
+    outline: none;
+  }
+
   .nav-glass {
     background: rgb(16 21 27 / 0.66);
     -webkit-backdrop-filter: blur(14px);
@@ -254,69 +276,3 @@ body {
   to { transform: scaleY(1); }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideDownHeader {
-  from { 
-    opacity: 0; 
-    transform: translateY(-100%); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-@keyframes slideDown {
-  from { 
-    opacity: 0; 
-    transform: translateY(-10px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-@keyframes slideUp {
-  from { 
-    opacity: 0; 
-    transform: translateY(10px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-
-.animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
-}
-
-.animate-slideDownHeader {
-  animation: slideDownHeader 1s ease-out both;
-}
-
-.animate-slideDown {
-  animation: slideDown 0.3s ease-out;
-}
-
-.animate-slideUp {
-  animation: slideUp 0.3s ease-out forwards;
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fadeIn,
-  .animate-slideDownHeader,
-  .animate-slideDown,
-  .animate-slideUp {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
