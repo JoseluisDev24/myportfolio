@@ -4,7 +4,7 @@ interface StoreProps {
   dict: Dictionary;
 }
 
-/** El margen de arriba es el camino desde la canchita hasta la ropa tendida. */
+/** El margen de arriba es el camino desde la tranquera hasta la ropa tendida. */
 export default function Store({ dict }: StoreProps) {
   const { title, summary, stack, open, imageAlt } = dict.store;
 
@@ -12,16 +12,16 @@ export default function Store({ dict }: StoreProps) {
     <section
       data-scene-section
       aria-labelledby="store-title"
-      className="mt-[70svh] lg:min-h-[130svh]"
+      className="mt-[70svh] lg:min-h-[150svh]"
     >
       <div className="site-grid grid pt-[66svh] pb-24 lg:sticky lg:top-0 lg:min-h-svh lg:grid-cols-12 lg:content-center lg:gap-x-8 lg:pt-20 lg:pb-8">
         <div className="lg:col-span-5">
-          <h2
+          <h3
             id="store-title"
             className="text-[clamp(2.75rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em]"
           >
             {title}
-          </h2>
+          </h3>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">{summary}</p>
 
           <Image

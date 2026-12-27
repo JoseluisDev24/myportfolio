@@ -10,19 +10,18 @@ export default function Turnafy({ dict }: TurnafyProps) {
 
   return (
     <section
-      id="projects"
       data-scene-section
       aria-labelledby="turnafy-title"
       className="lg:min-h-[150svh]"
     >
       <div className="site-grid grid gap-10 pt-[66svh] pb-24 lg:sticky lg:top-0 lg:min-h-svh lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-24 lg:pb-10">
         <div className="max-w-[34rem] lg:col-span-4">
-          <h2
+          <h3
             id="turnafy-title"
             className="text-[clamp(2.75rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em]"
           >
             {title}
-          </h2>
+          </h3>
           <p className="mt-6 text-lg leading-relaxed">{summary}</p>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{role}</p>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{stack}</p>

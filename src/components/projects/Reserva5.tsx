@@ -4,7 +4,7 @@ interface Reserva5Props {
   dict: Dictionary;
 }
 
-/** El margen de arriba es el camino desde la tranquera hasta la canchita. */
+/** El margen de arriba es el camino desde la ropa tendida hasta la canchita. */
 export default function Reserva5({ dict }: Reserva5Props) {
   const { title, summary, role, stack, open, code, imageAlt } = dict.reserva5;
 
@@ -16,12 +16,12 @@ export default function Reserva5({ dict }: Reserva5Props) {
     >
       <div className="site-grid grid pt-[66svh] pb-24 lg:sticky lg:top-0 lg:min-h-svh lg:grid-cols-12 lg:content-center lg:gap-x-8 lg:pt-20 lg:pb-8">
         <div className="lg:col-span-6 lg:col-start-7">
-          <h2
+          <h3
             id="reserva5-title"
             className="text-[clamp(2.75rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em]"
           >
             {title}
-          </h2>
+          </h3>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">{summary}</p>
 
           <Image

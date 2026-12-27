@@ -3,6 +3,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clamp01, damp } from "./interpolation";
 import { createLandscape } from "./landscape/createLandscape";
 import { createParticles } from "./particles";
+import { placeProjectsTitle, resetProjectsTitle } from "./projectsTitle";
 import { getScrollProgress, getSectionDepth, getSectionTravel, getTravelBetween } from "./scrollProgress";
 
 const MOBILE_WIDTH = 760;
@@ -58,6 +59,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   let pitchTravel = 0;
   let lineTravel = 0;
   let gateTravel = 0;
+  let fireTravel = 0;
+  let skyTravel = 0;
   // La escena aparece de a poco; el texto ya está desde el principio.
   let entrance = 0;
   let isDisposed = false;
@@ -118,15 +121,21 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const targetTravel = hasLandscape ? getSectionTravel(sections[0]) : 0;
     // Sin movimiento no hay viaje: se corta de la portada al poste.
     travel = isStill ? Math.round(targetTravel) : damp(travel, targetTravel, 5, deltaSeconds);
-    const [, polePart, gatePart, pitchPart, linePart] = sections;
+    const [, polePart, gatePart, linePart, pitchPart, firePart, skyPart] = sections;
     const targetGate = gatePart ? getTravelBetween(polePart, gatePart) : 0;
     gateTravel = isStill ? Math.round(targetGate) : damp(gateTravel, targetGate, 5, deltaSeconds);
-    const targetPitch = pitchPart ? getTravelBetween(gatePart, pitchPart) : 0;
-    pitchTravel = isStill ? Math.round(targetPitch) : damp(pitchTravel, targetPitch, 5, deltaSeconds);
-    const targetLine = linePart ? getTravelBetween(pitchPart, linePart) : 0;
+    const targetLine = linePart ? getTravelBetween(gatePart, linePart) : 0;
     lineTravel = isStill ? Math.round(targetLine) : damp(lineTravel, targetLine, 5, deltaSeconds);
+    const targetPitch = pitchPart ? getTravelBetween(linePart, pitchPart) : 0;
+    pitchTravel = isStill ? Math.round(targetPitch) : damp(pitchTravel, targetPitch, 5, deltaSeconds);
+    const targetFire = firePart ? getTravelBetween(pitchPart, firePart) : 0;
+    fireTravel = isStill ? Math.round(targetFire) : damp(fireTravel, targetFire, 5, deltaSeconds);
+    const targetSky = skyPart ? getTravelBetween(firePart, skyPart) : 0;
+    skyTravel = isStill ? Math.round(targetSky) : damp(skyTravel, targetSky, 5, deltaSeconds);
     entrance = isStill ? 1 : clamp01(entrance + deltaSeconds / 1.4);
-    const exit = hasLandscape ? getFieldExit() : 1;
+    // Quieto, el título cruzaría las letras y el poste: el campo se apaga mientras pasa.
+    const isTitlePassing = isStill && targetTravel > 0.4 && targetTravel < 0.93;
+    const exit = hasLandscape && !isTitlePassing ? getFieldExit() : 1;
     const veil = Math.max(1 - entrance, exit);
     landscape.update({
       seconds,
@@ -134,6 +143,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
       pitchTravel,
       lineTravel,
       gateTravel,
+      fireTravel,
+      skyTravel,
       veil,
       pointerX: pointer.smoothX,
       pointerY: pointer.smoothY,
@@ -143,6 +154,10 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const page = document.documentElement;
     page.style.setProperty("--hero-fade", isStill ? "1" : clamp01(1 - travel * 6).toFixed(3));
     if (hasLandscape && !page.dataset.scene) page.dataset.scene = "ready";
+
+    const title = document.querySelector<HTMLElement>("[data-projects-title]");
+    if (title && isStill) resetProjectsTitle(title);
+    else if (title) placeProjectsTitle(title, travel, window.innerWidth < SIDE_BY_SIDE_WIDTH);
 
     // Fuera del campo vuelve el túnel de partículas.
     uniforms.opacity.value = exit;
@@ -199,8 +214,10 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     progress = getScrollProgress(sections);
     travel = getSectionTravel(sections[0]);
     if (sections[2]) gateTravel = getTravelBetween(sections[1], sections[2]);
-    if (sections[3]) pitchTravel = getTravelBetween(sections[2], sections[3]);
-    if (sections[4]) lineTravel = getTravelBetween(sections[3], sections[4]);
+    if (sections[3]) lineTravel = getTravelBetween(sections[2], sections[3]);
+    if (sections[4]) pitchTravel = getTravelBetween(sections[3], sections[4]);
+    if (sections[5]) fireTravel = getTravelBetween(sections[4], sections[5]);
+    if (sections[6]) skyTravel = getTravelBetween(sections[5], sections[6]);
   }
   resizeObserver.observe(canvas);
   window.addEventListener("pointermove", onPointerMove);
@@ -235,6 +252,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     });
     environment.dispose();
     delete document.documentElement.dataset.scene;
+    const title = document.querySelector<HTMLElement>("[data-projects-title]");
+    if (title) resetProjectsTitle(title);
     renderer.dispose();
   }
 

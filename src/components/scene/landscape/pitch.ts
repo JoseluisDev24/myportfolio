@@ -93,7 +93,7 @@ export function createPitch(ballSpot: THREE.Vector2) {
     object.add(tower);
   }
 
-  // Arco y torres aparecen de a poco: desde el poste estorbarían la lectura.
+  // Arco y torres aparecen de a poco: antes quedarían detrás del texto de la tienda.
   const { fade, textures } = createFader(object);
 
   const ball = createBall();
@@ -102,11 +102,8 @@ export function createPitch(ballSpot: THREE.Vector2) {
 
   /** La pelota llega rodando con el scroll y frena en su lugar. */
   function update(arrival: number, leaving: number, restX: number) {
-    object.visible = arrival > 0.02 && leaving < 0.6;
-    fade(
-      THREE.MathUtils.smoothstep(arrival, 0.05, 0.3) *
-        (1 - THREE.MathUtils.smoothstep(leaving, 0.1, 0.4))
-    );
+    object.visible = arrival > 0.28 && leaving < 0.85;
+    fade(THREE.MathUtils.smoothstep(arrival, 0.28, 0.5));
 
     const left = (1 - clamp01((arrival - 0.45) / 0.55)) ** 2;
     const x = restX + left * ROLL_DISTANCE;

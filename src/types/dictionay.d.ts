@@ -1,9 +1,18 @@
 declare global {
+  interface ServiceItem {
+    name: string;
+    price: string;
+    /** Aclaración sobre el precio. Vacía si no hace falta. */
+    note: string;
+    description: string;
+    features: string[];
+    demoLabel: string;
+  }
+
   interface Dictionary {
     header: {
       about: string;
       projects: string;
-      templates: string;
       resume: string;
       contact: string;
       menu: string;
@@ -18,6 +27,9 @@ declare global {
       projects: string;
       resume: string;
       contact: string;
+      scroll: string;
+      soundOn: string;
+      soundOff: string;
     };
     reserva5: {
       title: string;
@@ -56,145 +68,73 @@ declare global {
       title: string;
       description: string;
       email: string;
-      emailLabel: string;
-      available: string;
-      cta: string;
-      stats: {
-        yearsLabel: string;
-        projectsLabel: string;
-        technologiesLabel: string;
-      };
+      stack: string;
+      github: string;
     };
     projects: {
       title: string;
-      subtitle: string;
       viewAll: string;
       allTitle: string;
+      others: string;
+      open: string;
+      code: string;
       backHome: string;
       items: {
-        barberia: {
-          title: string;
-          description: string;
-        };
         elpreciado: {
           title: string;
-          description: string;
-        };
-        reserva5: {
-          title: string;
-          description: string;
+          summary: string;
         };
         portfolio: {
           title: string;
-          description: string;
+          summary: string;
         };
         weather: {
           title: string;
-          description: string;
+          summary: string;
         };
         website: {
           title: string;
-          description: string;
-        };
-        todoList: {
-          title: string;
-          description: string;
-        };
-        todoListJS: {
-          title: string;
-          description: string;
+          summary: string;
         };
         kinesiologyLanding: {
           title: string;
-          description: string;
+          summary: string;
         };
         gymLanding: {
           title: string;
-          description: string;
+          summary: string;
         };
         tradeUPclone: {
           title: string;
-          description: string;
+          summary: string;
         };
       };
     };
-    templates: {
+    services: {
       title: string;
       subtitle: string;
       cta: string;
-      viewDemo: string;
-      comingSoon: string;
       whatsappMessage: string;
       items: {
-        corporateWebsite: {
-          name: string;
-          price: string;
-          description: string;
-          features: string[];
-        };
-        adminStore: {
-          name: string;
-          price: string;
-          description: string;
-          features: string[];
-        };
-        businessLanding: {
-          name: string;
-          price: string;
-          description: string;
-          features: string[];
-        };
-        barbershopApp: {
-          name: string;
-          price: string;
-          description: string;
-          features: string[];
-        };
+        businessLanding: ServiceItem;
+        corporateWebsite: ServiceItem;
+        adminStore: ServiceItem;
+        barbershopApp: ServiceItem;
       };
-    };
-    techStack: {
-      title: string;
     };
     repositories: {
       title: string;
       viewOnGitHub: string;
     };
+    contact: {
+      title: string;
+      description: string;
+      email: string;
+      services: string;
+    };
     footer: {
-      cta: {
-        title: string;
-        description: string;
-        sendEmail: string;
-        whatsapp: string;
-      };
-      brand: {
-        name: string;
-        description: string;
-      };
-      navigation: {
-        site: {
-          title: string;
-          aboutMe: string;
-          templates: string;
-          projects: string;
-          contact: string;
-        };
-        resources: {
-          title: string;
-          resume: string;
-          latestRepos: string;
-        };
-        contact: {
-          title: string;
-          email: string;
-          whatsapp: string;
-          linkedin: string;
-        };
-      };
-      bottom: {
-        copyright: string;
-        builtWith: string;
-        backToTop: string;
-      };
+      copyright: string;
+      backToTop: string;
     };
     language: {
       switchTo: string;

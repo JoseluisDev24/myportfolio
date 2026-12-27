@@ -3,7 +3,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { siteUrl } from "@/lib/seo";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/Footer";
-import AllProjectsClient from "./AllProjectsClient";
+import AllProjects from "@/components/projects/AllProjects";
 
 type LocaleParams = { params: Promise<{ locale: "es" | "en" }> };
 
@@ -55,7 +55,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   return (
     <>
       <Header dict={dict} locale={locale} />
-      <AllProjectsClient dict={dict} locale={locale} />
+      <AllProjects dict={dict} locale={locale} />
       <Footer dict={dict} locale={locale} />
     </>
   );

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z, LINE_X, LINE_Z } from "./height";
+import { FIRE_X, FIRE_Z, GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z, LINE_X, LINE_Z } from "./height";
 
 /**
  * Miles de pastos que son copias de una sola hoja. Los que quedan atrás de la
@@ -8,7 +8,8 @@ import { GATE_X, GATE_Z, heightGLSL, lampGLSL, LETTERS_Z, LINE_X, LINE_Z } from 
 export function createGrass(
   count: number,
   lamp: THREE.Vector2,
-  letters: THREE.Vector2
+  letters: THREE.Vector2,
+  fire: { value: number }
 ) {
   const geometry = new THREE.InstancedBufferGeometry();
   // Cada vértice: lado de la hoja y altura, de 0 a 1.
@@ -29,6 +30,7 @@ export function createGrass(
   const uniforms = {
     lamp: { value: lamp },
     letters: { value: letters },
+    fire,
     time: { value: 0 },
     cameraX: { value: 0 },
     cameraZ: { value: 0 },
@@ -63,6 +65,8 @@ export function createGrass(
         size *= mix(0.28, 1.0, smoothstep(9.0, 24.0, length(toGate)));
         vec2 toLine = (root - vec2(${LINE_X.toFixed(1)}, ${(LINE_Z + 4).toFixed(1)})) / vec2(1.4, 1.0);
         size *= mix(0.2, 1.0, smoothstep(9.0, 24.0, length(toLine)));
+        vec2 toFire = (root - vec2(${(FIRE_X + 2).toFixed(1)}, ${(FIRE_Z + 5).toFixed(1)})) / vec2(1.3, 1.0);
+        size *= mix(0.12, 1.0, smoothstep(8.0, 24.0, length(toFire)));
         float gust = sin(time * 0.7 + root.x * 0.035 + root.y * 0.05);
         float flutter = sin(time * 2.1 + blade.w * 40.0) * 0.18;
         float bend = (0.35 + gust * 0.35 + flutter + (blade.w - 0.5) * 0.7) * tip * tip;

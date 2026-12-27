@@ -59,6 +59,45 @@ body {
     opacity: var(--hero-fade, 1);
   }
 
+  .projects-title {
+    position: absolute;
+    inset: auto 0 100%;
+    padding-bottom: 3rem;
+    pointer-events: none;
+  }
+
+  /* El tamaño sale del ancho: la palabra más larga mide unas 6 veces su letra. */
+  .projects-title-word {
+    display: block;
+    width: max-content;
+    /* Quieta, no pasa del ancho de .site-grid. */
+    font-size: calc((min(100vw, 90rem) - 3.5rem) / 6.2);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Con la escena andando queda fijo en pantalla y la cámara lo atraviesa. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-scene="ready"] .projects-title {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      max-width: none;
+      place-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    html[data-scene="ready"] .projects-title-word {
+      font-size: calc((100vw - 3.5rem) / 6.2);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+  }
+
   .nav-glass {
     background: rgb(16 21 27 / 0.66);
     -webkit-backdrop-filter: blur(14px);

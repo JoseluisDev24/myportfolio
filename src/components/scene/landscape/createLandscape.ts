@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import { clamp01, lerp } from "../interpolation";
 import { createPole } from "../objects/pole";
+import { createCampfire } from "./campfire";
 import { createFireflies } from "./fireflies";
 import { createGate } from "./gate";
 import { createGrass } from "./grass";
 import { createGround } from "./ground";
-import { GATE_X, GATE_Z, getHeight, GOAL_Z, LETTERS_Z, PITCH_HEIGHT, PITCH_X, PITCH_Z, POLE_Z, RIDGE_HEIGHT, LINE_X, LINE_Z } from "./height";
+import { FIRE_X, FIRE_Z, GATE_X, GATE_Z, getHeight, GOAL_Z, LETTERS_Z, PITCH_HEIGHT, PITCH_X, PITCH_Z, POLE_Z, RIDGE_HEIGHT, LINE_X, LINE_Z } from "./height";
 import { createNameLetters } from "./nameLetters";
 import { BALL_Z, createPitch } from "./pitch";
 import { createSky } from "./sky";
@@ -19,6 +20,10 @@ const PITCH_STOP_Z = PITCH_Z + 80;
 const GATE_STOP_Z = GATE_Z + 70;
 /** Dónde frena frente a la ropa tendida. */
 const LINE_STOP_Z = LINE_Z + 72;
+/** Dónde frena frente al fogón. */
+const FIRE_STOP_Z = FIRE_Z + 58;
+/** En pantallas angostas entran el fuego y el mate. */
+const FIRE_FOCUS_X = FIRE_X + 2.5;
 /** En pantallas angostas se encuadra entre la caravana y el farol. */
 const GATE_FOCUS_X = GATE_X + 4.5;
 /** Cuánto se abre la cámara para no chocar el poste. */
@@ -29,6 +34,13 @@ const GRID_MAX_WIDTH = 1440;
 const COMPACT_WIDTH = 768;
 // El corte `lg`: hasta acá el texto de los proyectos va debajo del objeto.
 const STACKED_WIDTH = 1024;
+/** En el contacto la cámara se aleja, para que el fogón entero entre debajo del texto. */
+const SKY_DISTANCE = 150;
+const SKY_STOP_Z = FIRE_Z + SKY_DISTANCE;
+/** Cuánto más alta que el fogón queda la cámara: así el pasto no tapa las piedras. */
+const SKY_EYE_HEIGHT = 14;
+/** Cuántos grados por encima del centro queda la Cruz del Sur, sobre el título. */
+const CROSS_ABOVE = 7.5;
 const HEADER_HEIGHT = 64;
 const LETTERS_GAP = 30;
 const HALF_VIEW = Math.tan(Math.PI / 12);
@@ -39,10 +51,14 @@ interface LandscapeFrame {
   travel: number;
   /** 0 frente al poste, 1 frente a la tranquera. */
   gateTravel: number;
-  /** 0 frente a la tranquera, 1 frente a la canchita. */
-  pitchTravel: number;
-  /** 0 frente a la canchita, 1 frente a la ropa tendida. */
+  /** 0 frente a la tranquera, 1 frente a la ropa tendida. */
   lineTravel: number;
+  /** 0 frente a la ropa tendida, 1 frente a la canchita. */
+  pitchTravel: number;
+  /** 0 frente a la canchita, 1 frente al fogón. */
+  fireTravel: number;
+  /** 0 frente al fogón, 1 mirando la Cruz del Sur. */
+  skyTravel: number;
   /** 0 se ve el campo, 1 queda solo el fondo liso. */
   veil: number;
   pointerX: number;
@@ -67,6 +83,15 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   let gateLookUp = 0;
   let lineCameraX = 0;
   let lineLookUp = 0;
+  let fireCameraX = 0;
+  let fireLookUp = 0;
+  // Lugar de la Cruz del Sur en la portada.
+  let crossUp = 0;
+  let crossSide = 0;
+  let skyLook = 0;
+  let skyCameraX = 0;
+  let skyCameraY = 0;
+  const fireGlow = { value: 0 };
 
   const lamp = new THREE.Vector2(0, POLE_Z);
   const lettersSpan = new THREE.Vector2();
@@ -74,7 +99,7 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   const { object: letters, height: lettersRatio, top: lettersTop } = createNameLetters(["JOSÉ", "LUIS", "ROSANO"]);
 
   const { sky, cross, uniforms: skyUniforms } = createSky(isMobile);
-  const { grass, uniforms: grassUniforms } = createGrass(isMobile ? 20000 : 70000, lamp, lettersSpan);
+  const { grass, uniforms: grassUniforms } = createGrass(isMobile ? 20000 : 70000, lamp, lettersSpan, fireGlow);
   const { fireflies, uniforms: fireflyUniforms } = createFireflies(isMobile ? 14 : 34);
 
   const pole = createPole();
@@ -84,10 +109,11 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
   const pitch = createPitch(ballSpot);
   const gate = createGate();
   const clothesline = createClothesline();
+  const campfire = createCampfire(fireGlow);
 
   const field = new THREE.Group();
   field.add(
-    createGround(lamp, lettersSpan, ballSpot),
+    createGround(lamp, lettersSpan, ballSpot, fireGlow),
     grass,
     letters,
     fireflies,
@@ -96,7 +122,9 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     gate.object,
     gate.light,
     clothesline.object,
-    clothesline.light
+    clothesline.light,
+    campfire.object,
+    campfire.light
   );
 
   // Una lámina del color del fondo que tapa el campo para entrar y salir.
@@ -171,6 +199,11 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
       ? LINE_X
       : LINE_X - 0.54 * margin * halfWidthAt(LINE_STOP_Z - LINE_Z);
     lineLookUp = getLookUp(lineCameraX, LINE_STOP_Z, LINE_X, LINE_Z);
+    // El fogón va a la derecha del texto; con el texto abajo, al centro.
+    fireCameraX = isStacked
+      ? FIRE_FOCUS_X
+      : FIRE_X - 0.48 * margin * halfWidthAt(FIRE_STOP_Z - FIRE_Z);
+    fireLookUp = getLookUp(fireCameraX, FIRE_STOP_Z, FIRE_X, FIRE_Z);
     const halfHeight = HALF_VIEW * -LETTERS_Z;
     const halfWidth = halfHeight * aspect;
     const lettersWidth = Math.min(
@@ -184,17 +217,24 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     lettersSpan.set(lettersX + lettersWidth / 2, lettersWidth / 2);
     skyUniforms.viewportHeight.value = viewportHeight;
     fireflyUniforms.viewportHeight.value = viewportHeight;
+    campfire.viewportHeight.value = viewportHeight;
     // La Cruz del Sur, arriba a la derecha en cualquier pantalla.
     const halfView = THREE.MathUtils.radToDeg(Math.atan(HALF_VIEW * aspect));
-    cross.rotation.set(
-      THREE.MathUtils.degToRad(isCompact ? 7 : 14),
-      -THREE.MathUtils.degToRad(Math.min(15, halfView * 0.55)),
-      0,
-      "YXZ"
-    );
+    crossUp = THREE.MathUtils.degToRad(isCompact ? 7 : 14);
+    crossSide = THREE.MathUtils.degToRad(Math.min(15, halfView * 0.55));
+
+    // En el contacto, el fogón va al centro y al pie de la pantalla.
+    const fireY = getHeight(FIRE_X, FIRE_Z);
+    // Al girar hacia la Cruz del Sur hay que correrse para seguir teniéndolo en el medio.
+    skyCameraX = FIRE_FOCUS_X - Math.tan(crossSide) * SKY_DISTANCE;
+    skyCameraY = Math.max(getHeight(skyCameraX, SKY_STOP_Z) + EYE_HEIGHT, fireY + SKY_EYE_HEIGHT);
+    const fireDown = Math.atan((skyCameraY - fireY) / SKY_DISTANCE);
+    // Dónde se apoya: 0 es el centro de la pantalla y 1 el borde de abajo.
+    const fireBase = isStacked ? 0.72 : 0.84;
+    skyLook = Math.atan(fireBase * HALF_VIEW) - fireDown;
   }
 
-  function update({ seconds, travel, gateTravel, pitchTravel, lineTravel, veil, pointerX, pointerY }: LandscapeFrame) {
+  function update({ seconds, travel, gateTravel, pitchTravel, lineTravel, fireTravel, skyTravel, veil, pointerX, pointerY }: LandscapeFrame) {
     landscape.visible = veil < 0.999;
     if (!landscape.visible) return;
 
@@ -203,8 +243,11 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     const toPitch = smoothstep(pitchTravel, 0, 1);
     const poleStopZ = -travel * TRAVEL_DISTANCE;
     const toLine = smoothstep(lineTravel, 0, 1);
-    const pitchZ = lerp(lerp(poleStopZ, GATE_STOP_Z, toGate), PITCH_STOP_Z, toPitch);
-    const z = lerp(pitchZ, LINE_STOP_Z, toLine);
+    const lineZ = lerp(lerp(poleStopZ, GATE_STOP_Z, toGate), LINE_STOP_Z, toLine);
+    const toFire = smoothstep(fireTravel, 0, 1);
+    const fireStopZ = lerp(lerp(lineZ, PITCH_STOP_Z, toPitch), FIRE_STOP_Z, toFire);
+    const toSky = smoothstep(skyTravel, 0.05, 0.9);
+    const z = lerp(fireStopZ, SKY_STOP_Z, toSky);
 
     // La cámara se abre hacia la derecha y pasa por al lado de las letras.
     const settle = smoothstep(travel, 0.1, 1);
@@ -212,11 +255,14 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     // Rodea el poste por la izquierda antes de ir hacia la tranquera.
     const detour = Math.sin(Math.PI * clamp01(gateTravel / 0.6)) * POLE_DETOUR;
     const gateX = lerp(poleX, gateCameraX, smoothstep(gateTravel, 0.4, 1)) - detour;
-    // Cruza la tranquera por el medio y recién después dobla hacia la cancha.
-    const throughGate = lerp(gateX, GATE_X, smoothstep(pitchTravel, 0, 0.22));
-    const pitchX = lerp(throughGate, pitchCameraX, smoothstep(pitchTravel, 0.36, 1));
-    // Se corre primero al costado, para no atravesar el arco.
-    const x = lerp(pitchX, lineCameraX, smoothstep(lineTravel, 0, 0.5));
+    // Cruza la tranquera por el medio y recién después va hacia la ropa.
+    const throughGate = lerp(gateX, GATE_X, smoothstep(lineTravel, 0, 0.22));
+    const lineX = lerp(throughGate, lineCameraX, smoothstep(lineTravel, 0.42, 1));
+    // Se corre primero al costado, para no llevarse la ropa por delante.
+    const pitchX = lerp(lineX, pitchCameraX, smoothstep(pitchTravel, 0, 0.5));
+    // Sale de la cancha por el costado del arco.
+    const fireX = lerp(pitchX, fireCameraX, smoothstep(fireTravel, 0, 0.5));
+    const x = lerp(fireX, skyCameraX, toSky);
 
     const walkY = lerp(
       RIDGE_HEIGHT + startEyeHeight,
@@ -224,12 +270,16 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
       smoothstep(travel, 0, 0.75)
     );
     const pitchY = lerp(walkY, PITCH_HEIGHT + EYE_HEIGHT, smoothstep(pitchTravel, 0.6, 1));
-    const y = lerp(pitchY, getHeight(x, z) + EYE_HEIGHT, smoothstep(lineTravel, 0, 0.3));
+    const fireEyeY = lerp(pitchY, walkY, smoothstep(fireTravel, 0, 0.3));
+    const y = lerp(fireEyeY, skyCameraY, toSky);
     field.position.set(-x, -y, -z);
     const poleLook = lerp(lookUp, isCompact ? 0.02 : -0.105, settle);
-    const pitchLook = lerp(lerp(poleLook, gateLookUp, toGate), pitchLookUp, toPitch);
-    const look = lerp(pitchLook, lineLookUp, toLine);
-    landscape.rotation.set(look + pointerY * 0.012, pointerX * 0.03, 0);
+    const lineLook = lerp(lerp(poleLook, gateLookUp, toGate), lineLookUp, toLine);
+    const fireLook = lerp(lerp(lineLook, pitchLookUp, toPitch), fireLookUp, toFire);
+    const look = lerp(fireLook, -skyLook, toSky);
+    // La cámara se aleja, sube y gira hasta dejar la Cruz del Sur en el medio.
+    landscape.rotation.set(look + pointerY * 0.012, pointerX * 0.03 + crossSide * toSky, 0);
+    cross.rotation.set(lerp(crossUp, skyLook + THREE.MathUtils.degToRad(CROSS_ABOVE), toSky), -crossSide, 0, "YXZ");
     veilMaterial.opacity = veil;
 
     skyUniforms.time.value = seconds;
@@ -240,10 +290,11 @@ export function createLandscape(isMobile: boolean, cameraZ: number) {
     grassUniforms.cameraZ.value = z;
     fireflyUniforms.cameraZ.value = z;
     pole.tick?.(seconds);
-    gate.update(seconds, gateTravel, pitchTravel);
-    pitch.update(pitchTravel, lineTravel, ballX);
-    clothesline.update(seconds, lineTravel);
+    gate.update(seconds, gateTravel, lineTravel);
+    pitch.update(pitchTravel, fireTravel, ballX);
+    clothesline.update(seconds, lineTravel, pitchTravel);
+    campfire.update(seconds, fireTravel);
   }
 
-  return { object: landscape, textures: [...pitch.textures, ...gate.textures, ...clothesline.textures], resize, update };
+  return { object: landscape, textures: [...pitch.textures, ...gate.textures, ...clothesline.textures, ...campfire.textures], resize, update };
 }

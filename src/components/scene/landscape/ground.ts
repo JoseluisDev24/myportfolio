@@ -5,13 +5,13 @@ const PITCH_CENTER = `vec2(${PITCH_X.toFixed(1)}, ${PITCH_Z.toFixed(1)})`;
 const GOAL_CENTER = `vec2(${PITCH_X.toFixed(1)}, ${GOAL_Z.toFixed(1)})`;
 
 /** El suelo: una malla plana que la tarjeta gráfica ondula. */
-export function createGround(lamp: THREE.Vector2, letters: THREE.Vector2, ball: THREE.Vector2) {
-  const geometry = new THREE.PlaneGeometry(1400, 1800, 170, 326);
+export function createGround(lamp: THREE.Vector2, letters: THREE.Vector2, ball: THREE.Vector2, fire: { value: number }) {
+  const geometry = new THREE.PlaneGeometry(1400, 2200, 170, 398);
   geometry.rotateX(-Math.PI / 2);
-  geometry.translate(0, 0, -850);
+  geometry.translate(0, 0, -1050);
 
   const material = new THREE.ShaderMaterial({
-    uniforms: { lamp: { value: lamp }, letters: { value: letters }, ball: { value: ball } },
+    uniforms: { lamp: { value: lamp }, letters: { value: letters }, ball: { value: ball }, fire },
     vertexShader: /* glsl */ `
       ${heightGLSL}
       varying vec3 vNormal;

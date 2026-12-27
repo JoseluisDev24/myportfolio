@@ -70,13 +70,12 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
 
   const projects: MenuItem = { name: dict.header.projects, href: `/${locale}#projects` };
   const about: MenuItem = { name: dict.header.about, href: `/${locale}#about` };
-  const services: MenuItem = { name: dict.header.templates, href: `/${locale}/services` };
   const resume: MenuItem = {
     name: dict.header.resume,
     href: "/JoseluisRosanoCV.pdf",
     target: "_blank",
   };
-  const contact: MenuItem = { name: dict.header.contact, href: `/${locale}#footer` };
+  const contact: MenuItem = { name: dict.header.contact, href: `/${locale}#contact` };
 
   return (
     <header ref={headerRef} className="sticky top-0 z-20 w-full">
@@ -100,7 +99,7 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
         <div className="flex items-center gap-2 lg:gap-6">
           <nav aria-label={dict.header.menu} className="hidden lg:block">
             <ul className="flex items-center gap-8">
-              {[projects, about, services, resume, contact].map(({ name, href, target }) => (
+              {[projects, about, resume, contact].map(({ name, href, target }) => (
                 <li key={href}>
                   <Link href={href} target={target} className="nav-link">
                     {name}
@@ -128,7 +127,7 @@ export default function HeaderClient({ dict, locale }: HeaderClientProps) {
         isOpen={isOpen}
         label={dict.header.menu}
         locale={locale}
-        items={[projects, about, services, contact]}
+        items={[projects, about, contact]}
         resume={resume}
         pathname={pathname}
         onNavigate={() => setIsOpen(false)}

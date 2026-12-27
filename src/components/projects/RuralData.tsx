@@ -16,12 +16,12 @@ export default function RuralData({ dict }: RuralDataProps) {
     >
       <div className="site-grid grid gap-10 pt-[66svh] pb-24 lg:sticky lg:top-0 lg:min-h-svh lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-24 lg:pb-10">
         <div className="max-w-[34rem] lg:col-span-4">
-          <h2
+          <h3
             id="rural-data-title"
             className="text-[clamp(2.75rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em]"
           >
             {title}
-          </h2>
+          </h3>
           <p className="mt-3 text-lg font-semibold">{status}</p>
           <p className="mt-5 text-lg leading-relaxed">{summary}</p>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-soft">{role}</p>

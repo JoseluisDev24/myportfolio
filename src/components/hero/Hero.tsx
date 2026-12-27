@@ -1,3 +1,5 @@
+import SoundHint from "@/components/sound/SoundHint";
+
 interface HeroProps {
   dict: Dictionary;
 }
@@ -38,11 +40,12 @@ export default function Hero({ dict }: HeroProps) {
               </a>
             </li>
             <li>
-              <a href="#footer" className="text-link inline-flex min-h-11 items-center">
+              <a href="#contact" className="text-link inline-flex min-h-11 items-center">
                 {contact}
               </a>
             </li>
           </ul>
+          <SoundHint dict={dict} />
         </div>
       </div>
     </section>

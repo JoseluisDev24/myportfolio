@@ -2,7 +2,6 @@
   "header": {
     "about": "Sobre mí",
     "projects": "Proyectos",
-    "templates": "Servicios",
     "resume": "Currículum",
     "contact": "Contacto",
     "menu": "Menú",
@@ -16,7 +15,10 @@
     "intro": "Aplicaciones web de punta a punta.",
     "projects": "Ver proyectos",
     "resume": "Descargar currículum",
-    "contact": "Escribirme"
+    "contact": "Escribirme",
+    "scroll": "Bajá para recorrer el campo.",
+    "soundOn": "Se disfruta más con música",
+    "soundOff": "Silenciar la música"
   },
   "turnafy": {
     "title": "Turnafy",
@@ -52,162 +54,132 @@
     "imageAlt": "Portada de la tienda de ejemplo Under Wave: ropa colgada en perchas y el título Descubrí el Estilo."
   },
   "about": {
-    "title": "Sobre Mí",
+    "title": "Sobre mí",
     "description": "Desarrollador Fullstack de Uruguay con más de 3 años formándome en desarrollo web. Disfruto construir productos reales desde cero, aprender en el proceso y colaborar con equipos que busquen crecer juntos.",
     "email": "joseluis24dev@gmail.com",
-    "emailLabel": "Contactar",
-    "available": "Disponible inmediatamente",
-    "cta": "¿Hablamos?",
-    "stats": {
-      "yearsLabel": "Años de estudio",
-      "projectsLabel": "Proyectos",
-      "technologiesLabel": "Tecnologías"
-    }
+    "stack": "React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Supabase y Tailwind.",
+    "github": "Ver mi GitHub"
   },
   "projects": {
     "title": "Proyectos",
-    "subtitle": "Algunos de mis proyectos recientes.",
     "viewAll": "Ver todos los proyectos",
-    "allTitle": "Todos los Proyectos",
+    "allTitle": "Todos los proyectos",
+    "others": "Otros trabajos",
+    "open": "Abrir",
+    "code": "Ver el código",
     "backHome": "Volver al inicio",
     "items": {
-      "barberia": {
-        "title": "Turnafy",
-        "description": "Sistema de reservas para barberías realizado con Next.js, Tailwind CSS y Next Auth."
-      },
       "elpreciado": {
         "title": "El Preciado Viajes",
-        "description": "Landing de turismo y reserva de viajes grupales para cliente real."
-      },
-      "reserva5": {
-        "title": "Reservá5",
-        "description": "Sistema de reservas de canchas deportivas realizado con Next.js, Tailwind CSS y Next Auth."
+        "summary": "Sitio de turismo y reserva de viajes grupales, hecho para un cliente real."
       },
       "portfolio": {
-        "title": "Portfolio",
-        "description": "Portfolio Next.js con glassmorphismo, scroll suave y animaciones sutiles."
+        "title": "Portfolio anterior",
+        "summary": "La versión anterior de este sitio."
       },
       "weather": {
-        "title": "App del Clima",
-        "description": "Aplicación del clima en tiempo real usando la API de OpenWeatherMap con pronósticos basados en ubicación."
+        "title": "App del clima",
+        "summary": "El clima y el pronóstico de cada ciudad, con datos de OpenWeatherMap."
       },
       "website": {
-        "title": "Sitio Web",
-        "description": "Sitio web profesional de fitness con diseño responsivo y rendimiento optimizado."
-      },
-      "todoList": {
-        "title": "Lista de Tareas",
-        "description": "Aplicación full-stack de gestión de tareas con React y MongoDB, con operaciones CRUD."
-      },
-      "todoListJS": {
-        "title": "Lista de Tareas JS",
-        "description": "Aplicación de tareas en JavaScript puro demostrando manipulación del DOM y habilidades de vanilla JS."
+        "title": "SarandíFit",
+        "summary": "Sitio para un gimnasio de Sarandí Grande."
       },
       "kinesiologyLanding": {
-        "title": "Landing de Kinesiología",
-        "description": "Landing page profesional para servicios de kinesiología con diseño responsivo y optimizado para SEO."
+        "title": "Landing de kinesiología",
+        "summary": "Página para un centro de kinesiología y rehabilitación."
       },
       "gymLanding": {
-        "title": "Gym Landing",
-        "description": "Sitio web profesional de fitness con diseño responsivo y rendimiento optimizado."
+        "title": "GymHub",
+        "summary": "Landing de un gimnasio, con servicios, precios y galería."
       },
       "tradeUPclone": {
         "title": "Clon de Trade UP",
-        "description": "Clon de la plataforma Trade UP con Next.js, Tailwind CSS."
+        "summary": "Recreación de una plataforma de intercambio de cartas coleccionables."
       }
     }
   },
-  "templates": {
+  "services": {
     "title": "Servicios",
-    "subtitle": "Sitios web listos para tu negocio. Elegí, personalizá y publicá.",
-    "cta": "Me interesa",
-    "viewDemo": "Ver demo",
-    "comingSoon": "Demo próximamente",
-    "whatsappMessage": "¡Hola! Me interesa la plantilla: ",
+    "subtitle": "Diseño y programo el sitio para tu negocio. Estos son los precios, lo que incluye cada uno y un ejemplo para ver cómo queda.",
+    "cta": "Consultar por WhatsApp",
+    "whatsappMessage": "¡Hola! Quiero consultarte por este servicio:",
     "items": {
+      "businessLanding": {
+        "name": "Landing de negocio",
+        "price": "USD 150",
+        "note": "",
+        "description": "Una sola página que muestra qué hacés y cómo contactarte.",
+        "features": [
+          "Inicio, sobre nosotros y testimonios",
+          "Botón de WhatsApp",
+          "Diseño personalizado",
+          "SEO básico, por el nombre del negocio",
+          "Vista previa al compartir el enlace"
+        ],
+        "demoLabel": "Ver un ejemplo"
+      },
       "corporateWebsite": {
-        "name": "Sitio Web Corporativo",
+        "name": "Sitio web corporativo",
         "price": "USD 290",
-        "description": "Un sitio web profesional de varias páginas para presentar tu empresa. Organizá tu información en páginas dedicadas, recibí consultas por email y WhatsApp, con un diseño personalizado a tu medida.",
-        "features": ["Hasta 5 páginas", "Formulario de contacto con email", "Botón de WhatsApp", "Diseño personalizado", "SEO básico (posicionamiento por nombre del negocio)", "Vista previa al compartir (WhatsApp, redes)"]
+        "note": "",
+        "description": "Un sitio de varias páginas para presentar tu empresa con más detalle y recibir consultas por email y WhatsApp.",
+        "features": [
+          "Hasta 5 páginas",
+          "Formulario de contacto con email",
+          "Botón de WhatsApp",
+          "Diseño personalizado",
+          "SEO básico, por el nombre del negocio",
+          "Vista previa al compartir el enlace"
+        ],
+        "demoLabel": "Ver un ejemplo"
       },
       "adminStore": {
-        "name": "Tienda Online",
+        "name": "Tienda online",
         "price": "USD 549",
-        "description": "Tu tienda online completa. Productos a la vista con precio, ID y varias imágenes, más filtros por categoría. Vos subís y actualizás el stock desde un panel propio, sin depender de nadie.",
+        "note": "",
+        "description": "Tus productos a la vista, con precio, código y varias imágenes. Subís y actualizás el stock desde tu propio panel.",
         "features": [
           "Catálogo con filtro por categoría",
           "Carrito con pedido por WhatsApp",
           "Panel para gestionar productos",
-          "Formulario de contacto con email y botón de WhatsApp",
-          "SEO completo (indexación optimizada de catálogo)",
-          "Vista previa al compartir (WhatsApp, redes)"
-        ]
-      },
-      "businessLanding": {
-        "name": "Landing de Negocio",
-        "price": "USD 150",
-        "description": "Landing page profesional para presentar tu empresa con todas las secciones esenciales.",
-        "features": ["Secciones esenciales (Hero, Sobre Nosotros, Testimonios, Footer)", "Botón de WhatsApp", "Diseño personalizado", "SEO básico (posicionamiento por nombre del negocio)", "Vista previa al compartir (WhatsApp, redes)"]
+          "Formulario de contacto con email",
+          "Botón de WhatsApp",
+          "SEO completo, con el catálogo en Google",
+          "Vista previa al compartir el enlace"
+        ],
+        "demoLabel": "Ver un ejemplo"
       },
       "barbershopApp": {
-        "name": "App para Barberías",
-        "price": "$U 1200/mes",
-        "description": "Sistema de turnos online para barberías. Tus clientes reservan las 24 horas desde cualquier dispositivo, vos gestionás la agenda y reducís las ausencias con recordatorios automáticos.",
+        "name": "App para barberías",
+        "price": "$U 1200 por mes",
+        "note": "Los primeros 2 meses son gratis",
+        "description": "Es Turnafy. Tus clientes reservan a cualquier hora desde el celular y vos manejás la agenda.",
         "features": [
-          "Notificaciones por email (confirmaciones y recordatorios automáticos)",
-          "Reservas online 24/7",
-          "Prevención de dobles reservas",
+          "Reservas online las 24 horas",
+          "Confirmaciones y recordatorios por email",
+          "Sin reservas dobles",
           "Sincronización con Google Calendar",
-          "Dashboard con métricas en tiempo real",
+          "Panel con métricas en tiempo real",
           "Reportes de turnos y clientes"
-        ]
+        ],
+        "demoLabel": "Abrir Turnafy"
       }
     }
-  },
-  "techStack": {
-    "title": "Stack Tecnológico"
   },
   "repositories": {
     "title": "Últimos Repositorios",
     "viewOnGitHub": "Ver en GitHub"
   },
+  "contact": {
+    "title": "¿Hablamos?",
+    "description": "Si estás armando algo interesante, contame.",
+    "email": "Escribirme por email",
+    "services": "Ver servicios y precios"
+  },
   "footer": {
-    "cta": {
-      "title": "¿Tienes un proyecto en mente?",
-      "description": "Escríbeme y armamos juntos la solución ideal para tu negocio.",
-      "sendEmail": "Enviar Email",
-      "whatsapp": "WhatsApp"
-    },
-    "brand": {
-      "name": "JRDev",
-      "description": "Desarrollador full-stack. Creo experiencias web limpias, rápidas y accesibles."
-    },
-    "navigation": {
-      "site": {
-        "title": "Sitio",
-        "aboutMe": "Sobre mí",
-        "templates": "Servicios",
-        "projects": "Proyectos",
-        "contact": "Contacto"
-      },
-      "resources": {
-        "title": "Recursos",
-        "resume": "Currículum",
-        "latestRepos": "Todos los proyectos"
-      },
-      "contact": {
-        "title": "Contacto",
-        "email": "Email",
-        "whatsapp": "WhatsApp",
-        "linkedin": "LinkedIn"
-      }
-    },
-    "bottom": {
-      "copyright": "José Rosano.",
-      "builtWith": "Construido con Next.js y Tailwind",
-      "backToTop": "Volver arriba"
-    }
+    "copyright": "José Rosano",
+    "backToTop": "Volver arriba"
   },
   "language": {
     "switchTo": "Cambiar a",

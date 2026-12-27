@@ -91,8 +91,10 @@ export function createClothesline() {
   const light = new THREE.PointLight("#ffdcb0", 0, 60, 1.5);
   light.position.set(LINE_X + 5, ground + ROPE_HEIGHT + 1.5, LINE_Z + 10);
 
-  function update(seconds: number, arrival: number) {
-    const lit = THREE.MathUtils.smoothstep(arrival, 0.3, 0.65);
+  function update(seconds: number, arrival: number, leaving: number) {
+    const lit =
+      THREE.MathUtils.smoothstep(arrival, 0.3, 0.65) *
+      (1 - THREE.MathUtils.smoothstep(leaving, 0.2, 0.5));
     object.visible = lit > 0.001;
     light.intensity = lit * 130;
     if (!object.visible) return;
