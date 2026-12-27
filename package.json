@@ -9,19 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.1",
-    "@mui/material": "^7.3.1",
-    "framer-motion": "^12.26.2",
-    "gsap": "^3.13.0",
-    "motion": "^12.23.14",
     "next": "15.1.11",
-    "ogl": "^1.0.11",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "server-only": "^0.0.1",
-    "swr": "^2.3.6"
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -29,6 +21,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.180.0",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
     "tailwindcss": "^4",

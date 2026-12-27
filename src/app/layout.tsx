@@ -1,71 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
-import { Poppins, Manrope, Syne } from "next/font/google";
-import Background from "@/components/layout/Background";
-import ParticlesBackground from "@/components/particles/ParticlesBackground";
+import { Schibsted_Grotesk } from "next/font/google";
+import SceneLoader from "@/components/scene/SceneLoader";
 import { siteName, siteUrl } from "@/lib/seo";
 
-const poppins = Poppins({
+const text = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-text",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const defaultDescription =
-  "Portfolio of Jose Rosano, a full-stack developer specializing in Next.js, React and TypeScript.";
-
+// El título, la descripción y la imagen los define cada página con `createMetadata`.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Jose Rosano | Full-Stack Developer",
-    template: `%s | ${siteName}`,
-  },
-  description: defaultDescription,
-  authors: [{ name: "Jose Rosano", url: siteUrl }],
-  creator: "Jose Rosano",
+  title: siteName,
+  authors: [{ name: "José Rosano", url: siteUrl }],
+  creator: "José Rosano",
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  openGraph: {
-    title: "Jose Rosano | Full-Stack Developer",
-    description: defaultDescription,
-    url: siteUrl,
-    siteName,
-    images: [
-      {
-        url: "/portfolio.png",
-        width: 273,
-        height: 554,
-        alt: "Jose Rosano | Full-Stack Developer",
-      },
-    ],
-    locale: "en_US",
-    alternateLocale: ["es_UY"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Jose Rosano | Full-Stack Developer",
-    description: defaultDescription,
-    images: ["/portfolio.png"],
   },
 };
 
@@ -83,16 +38,12 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${poppins.variable} ${manrope.variable} ${syne.variable}`}
+      className={text.variable}
     >
-      <body className="relative min-h-dvh bg-black text-white antialiased overflow-x-hidden">
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-          <Background />
-        </div>
+      <body className="relative min-h-dvh bg-ground text-ink antialiased overflow-x-hidden">
+        <SceneLoader />
 
-        <ParticlesBackground />
-
-        <div id="content" className="relative z-10 w-full max-w-8xl mx-auto ">
+        <div id="content" className="relative z-10 w-full">
           {children}
         </div>
       </body>

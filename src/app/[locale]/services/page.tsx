@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/dictionaries";
-import { siteUrl } from "@/lib/seo";
+import { createMetadata } from "@/lib/seo";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/Footer";
-import TemplatesClient from "./TemplatesClient";
+import Services from "@/components/services/Services";
 
 type LocaleParams = { params: Promise<{ locale: "es" | "en" }> };
 
@@ -11,51 +11,26 @@ export async function generateMetadata({
   params,
 }: LocaleParams): Promise<Metadata> {
   const { locale } = await params;
-  const url = `${siteUrl}/${locale}/services`;
 
-  const title =
-    locale === "es"
-      ? "Servicios | Jose Rosano"
-      : "Services | Jose Rosano";
-  const description =
-    locale === "es"
-      ? "Sitios web listos para tu negocio: landing de negocio, sitio web corporativo y tienda online. Elegí, personalizá y publicá."
-      : "Ready-to-deploy websites for your business: business landing, corporate website and online store. Pick, customize, and go live.";
-
-  return {
-    title: { absolute: title },
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `${siteUrl}/en/services`,
-        es: `${siteUrl}/es/services`,
-        "x-default": `${siteUrl}/en/services`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "website",
-      locale: locale === "es" ? "es_UY" : "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return createMetadata({
+    locale,
+    path: "/services",
+    title: locale === "es" ? "Servicios | José Rosano" : "Services | José Rosano",
+    description:
+      locale === "es"
+        ? "Diseño y desarrollo de sitios web en Uruguay: landing de negocio, sitio corporativo, tienda online y turnos para barberías, con precios y ejemplos."
+        : "Website design and development in Uruguay: business landing, corporate website, online store and barbershop bookings, with prices and examples.",
+  });
 }
 
-export default async function TemplatesPage({ params }: LocaleParams) {
+export default async function ServicesPage({ params }: LocaleParams) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
   return (
     <>
       <Header dict={dict} locale={locale} />
-      <TemplatesClient dict={dict} locale={locale} />
+      <Services dict={dict} />
       <Footer dict={dict} locale={locale} />
     </>
   );

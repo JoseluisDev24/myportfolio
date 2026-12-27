@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme inline {
+  --color-ground: #0d0f12;
+  --color-ink: #e9e7e1;
+  --color-soft: #9da1a6;
+  --color-brand: #58a6ff;
+  --font-sans: var(--font-text), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
 }
 
 html {
@@ -17,87 +17,262 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-manrope), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: var(--font-text), system-ui, sans-serif;
 }
 
-.font-heading {
-  font-family: var(--font-poppins), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+::selection {
+  background: #e9e7e1;
+  color: #0d0f12;
 }
 
-.font-display {
-  font-family: var(--font-syne), system-ui, sans-serif;
-}
-
-.font-sans { 
-  font-family: var(--font-manrope), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
-}
-
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideDownHeader {
-  from { 
-    opacity: 0; 
-    transform: translateY(-100%); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-@keyframes slideDown {
-  from { 
-    opacity: 0; 
-    transform: translateY(-10px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-@keyframes slideUp {
-  from { 
-    opacity: 0; 
-    transform: translateY(10px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-
-.animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
-}
-
-.animate-slideDownHeader {
-  animation: slideDownHeader 1s ease-out both;
-}
-
-.animate-slideDown {
-  animation: slideDown 0.3s ease-out;
-}
-
-.animate-slideUp {
-  animation: slideUp 0.3s ease-out forwards;
-  opacity: 0;
+:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fadeIn,
-  .animate-slideDownHeader,
-  .animate-slideDown,
-  .animate-slideUp {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+  html {
+    scroll-behavior: auto;
   }
 }
+
+/* Piezas compartidas de la interfaz */
+@layer components {
+  .site-grid {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 90rem;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* El nombre es HTML de verdad. Cuando el 3D carga, las letras del campo lo
+     reemplazan a la vista, pero sigue ahí para lectores de pantalla y Google. */
+  .hero-name {
+    transition: opacity 900ms ease-out;
+  }
+
+  html[data-scene="ready"] .hero-name {
+    opacity: 0;
+  }
+
+  .hero-copy {
+    opacity: var(--hero-fade, 1);
+  }
+
+  .projects-title {
+    position: absolute;
+    inset: auto 0 100%;
+    padding-bottom: 3rem;
+    pointer-events: none;
+  }
+
+  /* El tamaño sale del ancho: la palabra más larga mide unas 6 veces su letra. */
+  .projects-title-word {
+    display: block;
+    width: max-content;
+    /* Quieta, no pasa del ancho de .site-grid. */
+    font-size: calc((min(100vw, 90rem) - 3.5rem) / 6.2);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Con la escena andando queda fijo en pantalla y la cámara lo atraviesa. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-scene="ready"] .projects-title {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      max-width: none;
+      place-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    html[data-scene="ready"] .projects-title-word {
+      font-size: calc((100vw - 3.5rem) / 6.2);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+  }
+
+  /* Solo aparece con el teclado: es lo primero que recibe foco. */
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 30;
+    border-radius: 3px;
+    background: var(--color-ink);
+    padding: 0.75rem 1rem;
+    color: var(--color-ground);
+    font-weight: 600;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  #main:focus {
+    outline: none;
+  }
+
+  .nav-glass {
+    background: rgb(16 21 27 / 0.66);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0.5;
+    transition: opacity 300ms ease-out;
+  }
+
+  /* Arriba de todo es un velo sobre el cielo; al bajar se completa. */
+  .nav-glass[data-scrolled="true"] {
+    opacity: 1;
+  }
+
+  /* Abierto, el menú de celular es una sola superficie: la barra no se marca. */
+  .nav-glass[data-open="true"] {
+    opacity: 0;
+  }
+
+  /* Baja como una cortina de noche. Sin desenfoque: sobre el 3D es caro en celulares. */
+  .mobile-menu {
+    /* Arriba se ve el cielo; abajo se cierra para que nada pase detrás del texto. */
+    background: linear-gradient(rgb(16 21 27 / 0.6), rgb(16 21 27) 38%);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s 420ms;
+  }
+
+  .mobile-menu[data-open="true"] {
+    clip-path: inset(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* El texto de la página se retira y detrás del menú queda solo la escena. */
+  header ~ * {
+    transition: opacity 250ms ease-out;
+  }
+
+  header ~ [inert] {
+    opacity: 0;
+  }
+
+  .mobile-menu-link {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    font-size: clamp(2rem, min(12vw, 9svh), 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+    transition: color 150ms ease-out;
+  }
+
+  /* Celular acostado: menos alto, así entra sin tener que bajar. */
+  @media (max-height: 500px) {
+    .mobile-menu {
+      background: rgb(16 21 27);
+    }
+
+    .mobile-menu-link {
+      min-height: 2.75rem;
+    }
+  }
+
+  .mobile-menu-link[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+
+  .mobile-menu-link:hover,
+  .mobile-menu-link:active {
+    color: var(--color-brand);
+  }
+
+  .menu-icon path {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .menu-icon[data-open="true"] path:first-child {
+    transform: rotate(45deg) translateY(3.5px);
+  }
+
+  .menu-icon[data-open="true"] path:last-child {
+    transform: rotate(-45deg) translateY(-3.5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .menu-icon path,
+    header ~ * {
+      transition: none;
+    }
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: color 150ms ease-out;
+  }
+
+  .text-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 150ms ease-out;
+  }
+
+  /* Las barras de los auriculares: bajas en silencio, en movimiento con música. */
+  .sound-bars path {
+    transform: scaleY(0.2);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 300ms ease-out;
+  }
+
+  .sound-bars[data-playing="true"] path {
+    transform: scaleY(0.8);
+    animation: sound-bar 900ms ease-in-out infinite alternate;
+  }
+
+  .sound-bars[data-playing="true"] path:nth-child(2) {
+    animation-duration: 700ms;
+    animation-delay: -350ms;
+  }
+
+  .sound-bars[data-playing="true"] path:nth-child(3) {
+    animation-duration: 1100ms;
+    animation-delay: -600ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sound-bars[data-playing="true"] path {
+      animation: none;
+    }
+  }
+
+  .nav-link:hover,
+  .text-link:hover {
+    color: var(--color-brand);
+  }
+}
+
+@keyframes sound-bar {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
+}
+

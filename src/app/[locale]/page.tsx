@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/dictionaries";
-import { siteUrl } from "@/lib/seo";
+import { createMetadata, siteName, siteUrl } from "@/lib/seo";
 import ClientHome from "./ClientHome";
 
 type LocaleParams = { params: Promise<{ locale: "es" | "en" }> };
@@ -9,60 +9,67 @@ export async function generateMetadata({
   params,
 }: LocaleParams): Promise<Metadata> {
   const { locale } = await params;
-  const url = `${siteUrl}/${locale}`;
 
-  const title =
-    locale === "es"
-      ? "Jose Rosano | Desarrollador Full-Stack"
-      : "Jose Rosano | Full-Stack Developer";
-  const description =
-    locale === "es"
-      ? "Portafolio de Jose Rosano, desarrollador Full-Stack de Uruguay especializado en Next.js, React y TypeScript. Descubrí mis proyectos, servicios y contacto."
-      : "Portfolio of Jose Rosano, a full-stack developer from Uruguay specializing in Next.js, React and TypeScript. Explore my projects, services and contact info.";
-
-  return {
-    title: { absolute: title },
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `${siteUrl}/en`,
-        es: `${siteUrl}/es`,
-        "x-default": `${siteUrl}/en`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "website",
-      locale: locale === "es" ? "es_UY" : "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return createMetadata({
+    locale,
+    path: "",
+    title: locale === "es" ? "José Rosano | Desarrollador Full-Stack" : "José Rosano | Full-Stack Developer",
+    description:
+      locale === "es"
+        ? "Desarrollador full-stack de Uruguay. Sistemas web con Next.js, React y TypeScript: turnos para barberías, trazabilidad ganadera, tiendas online y reservas."
+        : "Full-stack developer from Uruguay. Web systems built with Next.js, React and TypeScript: barbershop bookings, cattle traceability, online stores and reservations.",
+  });
 }
 
 export default async function Home({ params }: LocaleParams) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
-    name: "Jose Rosano",
-    url: `${siteUrl}/${locale}`,
+    "@id": `${siteUrl}/#person`,
+    name: "José Luis Rosano",
+    alternateName: "José Rosano",
+    url: siteUrl,
     image: `${siteUrl}/perfil-arms2.png`,
-    jobTitle:
-      locale === "es" ? "Desarrollador Full-Stack" : "Full-Stack Developer",
+    jobTitle: locale === "es" ? "Desarrollador Full-Stack" : "Full-Stack Developer",
     description: dict.about.description,
     email: `mailto:${dict.about.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Sarandí Grande",
+      addressRegion: "Florida",
+      addressCountry: "UY",
+    },
+    alumniOf: { "@type": "EducationalOrganization", name: "Instituto BIOS" },
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "PostgreSQL",
+      "Supabase",
+      "Tailwind CSS",
+    ],
     sameAs: [
       "https://github.com/JoseluisDev24",
       "https://www.linkedin.com/in/joseluisdev24",
+    ],
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: siteName,
+        url: siteUrl,
+        inLanguage: ["es", "en"],
+        author: { "@id": person["@id"] },
+      },
     ],
   };
 
@@ -70,7 +77,7 @@ export default async function Home({ params }: LocaleParams) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ClientHome dict={dict} locale={locale} />
     </>

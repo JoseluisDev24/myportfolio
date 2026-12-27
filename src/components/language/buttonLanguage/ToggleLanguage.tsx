@@ -1,45 +1,24 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import { useTransition } from "react";
-
-type Language = "es" | "en";
+import { usePathname } from "next/navigation";
 
 interface ToggleLanguageProps {
-  currentLocale: Language;
-  size?: "sm" | "lg";
+  currentLocale: "es" | "en";
 }
 
-export default function ToggleLanguage({ currentLocale, size = "sm" }: ToggleLanguageProps) {
-  const router = useRouter();
+export default function ToggleLanguage({ currentLocale }: ToggleLanguageProps) {
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const nextLocale = currentLocale === "es" ? "en" : "es";
 
-  const toggleLanguage = () => {
-    const newLang: Language = currentLocale === "es" ? "en" : "es";
-    startTransition(() => {
-      router.push(pathname.replace(`/${currentLocale}`, `/${newLang}`));
-    });
-  };
-
-  const textSize = size === "lg" ? "text-xl font-semibold" : "text-sm font-medium";
-
+  // Enlace común y no <Link>: al recargar se actualiza el idioma de <html>.
   return (
-    <button
-      onClick={toggleLanguage}
-      disabled={isPending}
-      className={`flex items-center gap-2 cursor-pointer transition-opacity duration-200
-                 ${isPending ? "opacity-40" : ""}`}
+    <a
+      href={pathname.replace(`/${currentLocale}`, `/${nextLocale}`)}
+      hrefLang={nextLocale}
+      lang={nextLocale}
+      className="nav-link"
     >
-      <span className={`${textSize} tracking-wide transition-colors duration-200
-                       ${currentLocale === "es" ? "text-white" : "text-gray-500 hover:text-gray-300"}`}>
-        ES
-      </span>
-      <span className="text-gray-600 text-xs">/</span>
-      <span className={`${textSize} tracking-wide transition-colors duration-200
-                       ${currentLocale === "en" ? "text-white" : "text-gray-500 hover:text-gray-300"}`}>
-        EN
-      </span>
-    </button>
+      {nextLocale === "en" ? "English" : "Español"}
+    </a>
   );
 }

@@ -2,192 +2,183 @@
   "header": {
     "about": "About",
     "projects": "Projects",
-    "templates": "Services",
-    "resume": "Resume"
+    "resume": "Resume",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "soundOn": "Turn sound on",
+    "soundOff": "Mute",
+    "skip": "Skip to content"
   },
   "hero": {
-    "welcome": "Welcome to My Portfolio",
-    "title": "Hi, I'm Jose Rosano, a passionate",
-    "subtitle": "Fullstack Developer.",
-    "viewProjects": "View Projects",
-    "viewServices": "View Services",
-    "contactMe": "Contact Me",
-    "typewriterTexts": [
-      "I love coding and creating innovative solutions",
-      "Explore my projects and learn more about me"
-    ]
+    "name": "José Luis Rosano",
+    "role": "Fullstack developer",
+    "intro": "Web applications, end to end.",
+    "projects": "See projects",
+    "resume": "Download resume",
+    "resumeFile": "/JoseluisRosanoResume.pdf",
+    "contact": "Get in touch",
+    "scroll": "Scroll to walk through the field.",
+    "soundOn": "Listen to the night",
+    "soundOff": "Mute"
+  },
+  "turnafy": {
+    "title": "Turnafy",
+    "summary": "Bookings for barbershops. Clients book from their phone, no call needed, and barbers run their schedule, services and daily cash from their own panel.",
+    "role": "Built from the database to the interface. Each barbershop has its own page and its data kept separate.",
+    "stack": "Next.js, TypeScript, Express and MongoDB.",
+    "open": "Open Turnafy",
+    "demo": "See sample barbershop",
+    "imageAlt": "Turnafy booking screen on a phone, in Spanish: a chosen service and the calendar with January 13 selected."
+  },
+  "reserva5": {
+    "title": "Reservá5",
+    "summary": "Bookings for football and padel courts. Players see each court's free hours and book without calling anyone.",
+    "role": "Before confirming, the server checks that the slot is still free. Courts, prices and opening hours are managed from a panel.",
+    "stack": "Next.js, Auth.js and MongoDB.",
+    "open": "Open Reservá5",
+    "code": "See the code",
+    "imageAlt": "Reservá5 court list, in Spanish, with a photo, capacity and hourly price for each court."
+  },
+  "ruralData": {
+    "title": "RuralData",
+    "status": "In development",
+    "summary": "Livestock traceability for Uruguayan ranchers. It shows which animals are cleared for shipment, which are not, and why.",
+    "role": "Designed for phones. Once finished, it will record data out in the field even without signal. We are a team of two: I built the database, the login and the navigation.",
+    "stack": "React, TypeScript and Supabase.",
+    "imageAlt": "RuralData home screen on a phone, in Spanish, with sample data: animals registered, in withdrawal period, cleared and not cleared for shipment."
+  },
+  "store": {
+    "title": "Online store",
+    "summary": "A clothing store that takes orders over WhatsApp. The owner edits products, prices and copy from a panel. Under Wave is a sample brand.",
+    "stack": "Next.js, TypeScript and MongoDB.",
+    "open": "Open the store",
+    "imageAlt": "Home page of the sample store Under Wave, in Spanish: clothes on hangers behind the headline."
   },
   "about": {
     "title": "About Me",
     "description": "Fullstack Developer from Uruguay with over 3 years of continuous web development learning. I enjoy building real products from scratch, learning in the process, and collaborating with teams that aim to grow together.",
     "email": "joseluis24dev@gmail.com",
-    "emailLabel": "Contact me",
-    "available": "Available immediately",
-    "cta": "Let's talk?",
-    "stats": {
-      "yearsLabel": "Years of study",
-      "projectsLabel": "Projects",
-      "technologiesLabel": "Technologies"
-    }
+    "stack": "React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Supabase and Tailwind.",
+    "workIntro": "I currently work on",
+    "work": "a Uruguayan marketplace for trading cards. My language filter, seller delivery preferences and low-stock alerts are already in production.",
+    "github": "See my GitHub"
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Here are some of my recent projects.",
     "viewAll": "View all projects",
-    "allTitle": "All Projects",
+    "allTitle": "All projects",
+    "others": "Other work",
+    "open": "Open",
+    "code": "See the code",
     "backHome": "Back to home",
     "items": {
-      "barberia": {
-        "title": "Turnafy",
-        "description": "Barber shop reservation system with Next.js, Tailwind CSS, and Next Auth."
-      },
       "elpreciado": {
         "title": "El Preciado Viajes",
-        "description": "Tourism landing and group travel booking for a real client."
-      },
-      "reserva5": {
-        "title": "Reservá5",
-        "description": "Football field reservation system with Next.js, Tailwind CSS, and Next Auth."
+        "summary": "Tourism and group travel booking site, built for a real client."
       },
       "portfolio": {
-        "title": "Portfolio",
-        "description": "Next.js portfolio with glassmorphism, smooth scroll, and subtle animations."
-      },
-      "ecommerce": {
-        "title": "E-commerce",
-        "description": "Full-stack Next.js store with product catalog and cart; includes admin dashboard."
+        "title": "Previous portfolio",
+        "summary": "The previous version of this site."
       },
       "weather": {
-        "title": "Weather App",
-        "description": "Real-time weather app using OpenWeatherMap API with location-based forecasts."
+        "title": "Weather app",
+        "summary": "Current weather and forecast for each city, with data from OpenWeatherMap."
       },
       "website": {
-        "title": "Website",
-        "description": "Professional fitness website with responsive design and optimized performance."
-      },
-      "todoList": {
-        "title": "Todo List",
-        "description": "Full-stack task management app with React and MongoDB, featuring CRUD operations."
-      },
-      "todoListJS": {
-        "title": "Todo List JS",
-        "description": "Pure JavaScript todo application demonstrating DOM manipulation and vanilla JS skills."
+        "title": "SarandíFit",
+        "summary": "Site for a gym in Sarandí Grande, Uruguay."
       },
       "kinesiologyLanding": {
-        "title": "Kinesiology Landing",
-        "description": "Professional landing page for kinesiology services with responsive design and SEO optimization."
+        "title": "Kinesiology landing",
+        "summary": "Page for a kinesiology and rehabilitation center."
       },
       "gymLanding": {
-        "title": "Gym Landing",
-        "description": "Professional fitness website with responsive design and optimized performance."
+        "title": "GymHub",
+        "summary": "Landing page for a gym, with services, pricing and gallery."
       },
       "tradeUPclone": {
         "title": "Trade UP clone",
-        "description": "Trade UP platform clone built with Next.js, Tailwind CSS."
+        "summary": "Recreation of a trading card marketplace."
       }
     }
   },
-  "templates": {
+  "services": {
     "title": "Services",
-    "subtitle": "Ready-to-deploy websites for your business. Pick, customize, and go live.",
-    "cta": "I'm interested",
-    "viewDemo": "View demo",
-    "comingSoon": "Demo coming soon",
-    "whatsappMessage": "Hi! I'm interested in the template: ",
+    "subtitle": "I design and build the site for your business. Here are the prices, what each one includes and an example of the result.",
+    "cta": "Ask on WhatsApp",
+    "whatsappMessage": "Hi! I'd like to ask about this service:",
     "items": {
+      "businessLanding": {
+        "name": "Business landing",
+        "price": "USD 150",
+        "note": "",
+        "description": "A single page that shows what you do and how to reach you.",
+        "features": [
+          "Home, about us and testimonials",
+          "WhatsApp button",
+          "Custom design",
+          "Basic SEO, for your business name",
+          "Link preview when shared"
+        ],
+        "demoLabel": "See an example"
+      },
       "corporateWebsite": {
-        "name": "Corporate Website",
+        "name": "Corporate website",
         "price": "USD 290",
-        "description": "A professional multi-page website to present your company. Organize your information across dedicated pages, receive inquiries via email and WhatsApp, with a custom design tailored to you.",
-        "features": ["Up to 5 pages", "Contact form with email", "WhatsApp button", "Custom design", "Basic SEO (ranks for your business name)", "Share preview (WhatsApp, social media)"]
+        "note": "",
+        "description": "A multi-page site to present your company in more detail and receive inquiries by email and WhatsApp.",
+        "features": [
+          "Up to 5 pages",
+          "Contact form with email",
+          "WhatsApp button",
+          "Custom design",
+          "Basic SEO, for your business name",
+          "Link preview when shared"
+        ],
+        "demoLabel": "See an example"
       },
       "adminStore": {
-        "name": "Online Store",
+        "name": "Online store",
         "price": "USD 549",
-        "description": "Your complete online store. Products on display with prices, IDs and multiple images, plus category filters. You upload and update your inventory from your own panel — no developer needed.",
+        "note": "",
+        "description": "Your products on display, with price, code and several images. You add and update stock from your own panel.",
         "features": [
           "Catalog with category filter",
           "Cart with WhatsApp checkout",
           "Panel to manage products",
-          "Contact form with email and WhatsApp button",
-          "Full SEO (optimized catalog indexing)",
-          "Share preview (WhatsApp, social media)"
-        ]
-      },
-      "businessLanding": {
-        "name": "Business Landing",
-        "price": "USD 150",
-        "description": "Professional landing page to present your company with all the essential sections.",
-        "features": [
-          "Essential sections (Hero, About Us, Testimonials, Footer)",
+          "Contact form with email",
           "WhatsApp button",
-          "Custom design",
-          "Basic SEO (ranks for your business name)",
-          "Share preview (WhatsApp, social media)"
-        ]
+          "Full SEO, with your catalog on Google",
+          "Link preview when shared"
+        ],
+        "demoLabel": "See an example"
       },
       "barbershopApp": {
-        "name": "Barbershop App",
-        "price": "UYU 1200/mo",
-        "description": "Online booking system for barbershops. Your clients book 24/7 from any device, you manage the schedule, and no-shows drop with automatic reminders.",
+        "name": "Barbershop app",
+        "price": "UYU 1200 per month",
+        "note": "The first 2 months are free",
+        "description": "This is Turnafy. Your clients book at any time from their phone and you manage the schedule.",
         "features": [
-          "Email notifications (booking confirmations & reminders)",
-          "24/7 online booking",
-          "Double-booking prevention",
+          "Online booking 24 hours a day",
+          "Email confirmations and reminders",
+          "No double bookings",
           "Google Calendar sync",
-          "Real-time metrics dashboard",
+          "Panel with real-time metrics",
           "Appointment and client reports"
-        ]
+        ],
+        "demoLabel": "Open Turnafy"
       }
     }
   },
-  "techStack": {
-    "title": "Tech Stack"
-  },
-  "repositories": {
-    "title": "Latest Repositories",
-    "viewOnGitHub": "View on GitHub"
+  "contact": {
+    "title": "Let's talk",
+    "description": "If you're building something interesting, tell me about it.",
+    "email": "Email me",
+    "services": "See services and prices"
   },
   "footer": {
-    "cta": {
-      "title": "Do you have a project in mind?",
-      "description": "Reach out and let's build the right solution for your business together.",
-      "sendEmail": "Send Email",
-      "whatsapp": "WhatsApp"
-    },
-    "brand": {
-      "name": "JRDev",
-      "description": "Full-stack developer. I build clean, fast, and accessible web experiences."
-    },
-    "navigation": {
-      "site": {
-        "title": "Site",
-        "aboutMe": "About me",
-        "templates": "Services",
-        "projects": "Projects",
-        "contact": "Contact"
-      },
-      "resources": {
-        "title": "Resources",
-        "resume": "Resume",
-        "latestRepos": "All projects"
-      },
-      "contact": {
-        "title": "Contact",
-        "email": "Email",
-        "whatsapp": "WhatsApp",
-        "linkedin": "LinkedIn"
-      }
-    },
-    "bottom": {
-      "copyright": "Jose Rosano.",
-      "builtWith": "Built with Next.js & Tailwind",
-      "backToTop": "Back to top"
-    }
-  },
-  "language": {
-    "switchTo": "Switch to",
-    "spanish": "Spanish",
-    "english": "English"
+    "copyright": "José Rosano",
+    "backToTop": "Back to top"
   }
 }
