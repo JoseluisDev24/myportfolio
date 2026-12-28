@@ -48,7 +48,9 @@ export function drawTexture(
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d");
+  // Con esta opción dibuja el procesador. Si no, Chrome usa la tarjeta gráfica y
+  // la tiene ocupada unos segundos justo cuando arranca la escena.
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (context) draw(context);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

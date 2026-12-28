@@ -25,6 +25,11 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // Leer los errores de cada shader frena la página: solo hace falta al programar.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
+  // Va antes de compilar: cambiar el tamaño del canvas espera a que la tarjeta
+  // gráfica termine todo lo pendiente, y con los shaders en cola son segundos.
+  resizeCanvas();
 
   const scene = new THREE.Scene();
 
@@ -49,10 +54,6 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
   const landscape = createLandscape(isMobile, CAMERA_DISTANCE);
   scene.add(landscape.object);
-  // Prepara todo de entrada: si no, la canchita traba el scroll al aparecer.
-  renderer.compile(scene, camera);
-  landscape.textures.forEach((texture) => renderer.initTexture(texture));
-
   let sections: HTMLElement[] = [];
   let progress = 0;
   let travel = 0;
@@ -64,16 +65,28 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   // La escena aparece de a poco; el texto ya está desde el principio.
   let entrance = 0;
   let isDisposed = false;
+  // Hasta que los shaders estén compilados no se dibuja nada.
+  let isReady = false;
   let lastTime = 0;
   const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+
+  /** Solo toca el canvas si el tamaño cambió de verdad. */
+  function resizeCanvas() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(window.devicePixelRatio, width <= MOBILE_WIDTH ? 1.5 : 2);
+    const isSame =
+      canvas.width === Math.floor(width * ratio) && canvas.height === Math.floor(height * ratio);
+    if (!isSame) renderer.setDrawingBufferSize(width, height, ratio);
+  }
 
   function resize() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, width <= MOBILE_WIDTH ? 1.5 : 2));
-    renderer.setSize(width, height, false);
+    resizeCanvas();
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     uniforms.viewportHeight.value = canvas.height;
@@ -176,13 +189,14 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
   /** Sin movimiento, o con la pestaña oculta, no hay bucle de dibujo. */
   function updateLoop() {
+    if (!isReady) return;
     const shouldRun = !document.hidden && !reducedMotion.matches;
     renderer.setAnimationLoop(shouldRun ? frame : null);
     if (reducedMotion.matches) draw(0, 0);
   }
 
   function drawIfStill() {
-    if (reducedMotion.matches) draw(0, 0);
+    if (isReady && reducedMotion.matches) draw(0, 0);
   }
 
   function refreshSections() {
@@ -224,7 +238,16 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
   window.addEventListener("scroll", drawIfStill, { passive: true });
   document.addEventListener("visibilitychange", updateLoop);
   reducedMotion.addEventListener("change", updateLoop);
-  updateLoop();
+
+  // Prepara todo de entrada: si no, la canchita traba el scroll al aparecer.
+  // La tarjeta gráfica compila en paralelo y la página sigue respondiendo.
+  renderer.compileAsync(scene, camera).then(() => {
+    // Si se desmontó mientras compilaba, recién ahora se puede liberar.
+    if (isDisposed) return freeMemory();
+    landscape.textures.forEach((texture) => renderer.initTexture(texture));
+    isReady = true;
+    updateLoop();
+  });
 
   function dispose() {
     isDisposed = true;
@@ -234,8 +257,14 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     window.removeEventListener("scroll", drawIfStill);
     document.removeEventListener("visibilitychange", updateLoop);
     reducedMotion.removeEventListener("change", updateLoop);
+    delete document.documentElement.dataset.scene;
+    const title = document.querySelector<HTMLElement>("[data-projects-title]");
+    if (title) resetProjectsTitle(title);
+    if (isReady) freeMemory();
+  }
 
-    // Three.js no libera solo la memoria de la tarjeta gráfica.
+  /** Three.js no libera solo la memoria de la tarjeta gráfica. */
+  function freeMemory() {
     scene.traverse((node) => {
       if (
         node instanceof THREE.Mesh ||
@@ -251,9 +280,6 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
       }
     });
     environment.dispose();
-    delete document.documentElement.dataset.scene;
-    const title = document.querySelector<HTMLElement>("[data-projects-title]");
-    if (title) resetProjectsTitle(title);
     renderer.dispose();
   }
 
